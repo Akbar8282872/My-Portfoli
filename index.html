@@ -18,24 +18,66 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- GSAP Libraries for Advance Level Animations -->
+  <!-- Preload Centerpiece Cutout Portrait -->
+  <link rel="preload" as="image" href="assets/images/ali-cutout.png">
+
+  <!-- GSAP, ScrollTrigger, Lenis, SplitType & Chart.js Telemetry -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/tokens.css?v=executive3">
-  <link rel="stylesheet" href="css/reset.css?v=executive3">
-  <link rel="stylesheet" href="css/base.css?v=executive3">
-  <link rel="stylesheet" href="css/layout.css?v=executive3">
-  <link rel="stylesheet" href="css/pages.css?v=executive3">
+  <link rel="stylesheet" href="css/tokens.css?v=executive9">
+  <link rel="stylesheet" href="css/reset.css?v=executive9">
+  <link rel="stylesheet" href="css/base.css?v=executive9">
+  <link rel="stylesheet" href="css/layout.css?v=executive9">
+  <link rel="stylesheet" href="css/pages.css?v=executive9">
 </head>
-<body>
+<body class="is-preloading">
+
+  <noscript>
+    <style>#studio-preloader { display: none !important; }</style>
+  </noscript>
+
+  <!-- ========================================================================
+       ARCHITECTURAL STUDIO PRELOADER (Split Curtain Reveal)
+       ======================================================================== -->
+  <div id="studio-preloader" class="studio-preloader" role="status" aria-label="Loading Akbar Ali Portfolio">
+    <div class="preloader-curtain curtain-left" aria-hidden="true"></div>
+    <div class="preloader-curtain curtain-right" aria-hidden="true"></div>
+
+    <div class="preloader-hud">
+      <div class="preloader-hud-top">
+        <span>AKBAR ALI // STUDIO</span>
+        <span>INITIATING PORTFOLIO</span>
+      </div>
+
+      <div class="preloader-brand-lockup">
+        <div class="preloader-wordmark">AKBAR ALI</div>
+        <div class="preloader-role">CREATIVE FULL STACK DEVELOPER</div>
+      </div>
+
+      <div class="preloader-progress-block">
+        <div class="preloader-counter-row">
+          <span class="preloader-counter-label">// SYSTEM BOOT</span>
+          <div class="preloader-counter-num">
+            <span id="preloader-percent">00</span><span class="preloader-pct-sign">%</span>
+          </div>
+        </div>
+        <div class="preloader-bar-track" aria-hidden="true">
+          <div id="preloader-bar-fill" class="preloader-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Top Scroll Progress Indicator -->
   <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
 
-  <!-- Interactive WebGL / Canvas Mouse Spotlight -->
-  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <!-- GPU-Composited Cursor Glow (Zero CPU Loop) -->
+  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
 
   <!-- ========================================================================
        TOP MINIMAL BAR (Clean, Edge-to-Edge, Zero Cheap Logo Pill)
@@ -46,12 +88,12 @@
     </div>
 
     <div class="topbar-nav">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a href="#benchmarks">Benchmarks</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
+      <a href="#about"><span class="kinetic-slot"><span class="slot-primary">About</span><span class="slot-hover" aria-hidden="true">About</span></span></a>
+      <a href="#projects"><span class="kinetic-slot"><span class="slot-primary">Projects</span><span class="slot-hover" aria-hidden="true">Projects</span></span></a>
+      <a href="#experience"><span class="kinetic-slot"><span class="slot-primary">Experience</span><span class="slot-hover" aria-hidden="true">Experience</span></span></a>
+      <a href="#benchmarks"><span class="kinetic-slot"><span class="slot-primary">Benchmarks</span><span class="slot-hover" aria-hidden="true">Benchmarks</span></span></a>
+      <a href="#services"><span class="kinetic-slot"><span class="slot-primary">Services</span><span class="slot-hover" aria-hidden="true">Services</span></span></a>
+      <a href="#contact"><span class="kinetic-slot"><span class="slot-primary">Contact</span><span class="slot-hover" aria-hidden="true">Contact</span></span></a>
     </div>
 
     <div class="topbar-right-group">
@@ -84,22 +126,25 @@
 
   <main>
     <!-- ======================================================================
-         THE SIGNATURE SPLIT HERO (Matt Becker Composition)
+         THE SIGNATURE SPLIT HERO (Executive Kinetic Studio Composition)
          ====================================================================== -->
     <section class="studio-hero" id="hero">
-      
+      <!-- Subtle Studio Grain Overlay -->
+      <div class="hero-grain-overlay" aria-hidden="true"></div>
+
       <!-- Left Panel: Vibrant Studio Sunset Amber -->
       <div class="hero-left-panel">
         <div class="hero-meta-top">
           <span>// CREATIVE FULL STACK</span>
+          <span class="hero-meta-rule" aria-hidden="true"></span>
           <span>EST. 2020</span>
         </div>
 
-        <!-- Giant Condensed Name -->
-        <div class="hero-giant-title">
-          <span>AKBAR</span>
-          <span>ALI</span>
-        </div>
+        <!-- Giant Condensed Name (Semantic H1 with Masked Line Reveal) -->
+        <h1 class="hero-giant-title">
+          <span class="title-line-mask"><span class="title-word">AKBAR</span></span>
+          <span class="title-line-mask"><span class="title-word">ALI</span></span>
+        </h1>
 
         <p class="hero-lead-text">
           Architecting ideas into reality through high-performance engineering, creative full-stack web development, and resilient software systems.
@@ -107,37 +152,74 @@
 
         <!-- Social Links at Bottom Edge of Orange Block -->
         <div class="hero-social-links">
-          <a href="https://github.com/Akbar8282872" target="_blank" rel="noopener" class="hero-social-link">GITHUB</a>
-          <a href="https://wa.me/923177856049?text=Hello%20Akbar%20Ali" target="_blank" rel="noopener" class="hero-social-link">WHATSAPP</a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener" class="hero-social-link">LINKEDIN</a>
+          <a href="https://github.com/Akbar8282872" target="_blank" rel="noopener" class="hero-social-link">
+            <span class="kinetic-slot"><span class="slot-primary">GITHUB ↗</span><span class="slot-hover" aria-hidden="true">GITHUB ↗</span></span>
+          </a>
+          <a href="https://wa.me/923177856049?text=Hello%20Akbar%20Ali" target="_blank" rel="noopener" class="hero-social-link">
+            <span class="kinetic-slot"><span class="slot-primary">WHATSAPP ↗</span><span class="slot-hover" aria-hidden="true">WHATSAPP ↗</span></span>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="hero-social-link">
+            <span class="kinetic-slot"><span class="slot-primary">LINKEDIN ↗</span><span class="slot-hover" aria-hidden="true">LINKEDIN ↗</span></span>
+          </a>
         </div>
       </div>
 
       <!-- Centerpiece: Transparent Cutout Portrait Overlapping the Composition -->
       <div class="hero-center-portrait">
-        <!-- Ambient Warm Sunset Glow Behind Cutout -->
+        <!-- Ambient Warm Sunset Glow + Tight Rim Backlight Behind Cutout -->
         <div class="portrait-aura-glow" aria-hidden="true"></div>
-        <img src="assets/images/ali-cutout.png" alt="Akbar Ali — Creative Full Stack Developer portrait cutout" loading="eager">
+        <div class="portrait-rim-light" aria-hidden="true"></div>
+        <div class="portrait-frame-clip">
+          <img src="assets/images/ali-cutout.png" alt="Akbar Ali — Creative Full Stack Developer portrait cutout" loading="eager" fetchpriority="high">
+        </div>
       </div>
 
       <!-- Right Panel: Deep Obsidian Dark -->
       <div class="hero-right-panel">
-        <div class="hero-capabilities-list">
-          <span class="capabilities-title">• CORE CAPABILITIES</span>
-          <span class="capability-item">Full Stack Web Architecture</span>
-          <span class="capability-item">Scalable Software Systems</span>
-          <span class="capability-item">Creative UI/UX & Motion</span>
-          <span class="capability-item">High-Speed Cloud APIs</span>
-          <span class="capability-item">TypeScript & Next.js Core</span>
+        <div class="hero-right-meta">
+          <span>// ARCHITECTURE • MOTION • SCALE</span>
         </div>
 
-        <a href="#contact" class="btn-start-project">
-          <span>START A PROJECT</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
+        <div class="hero-capabilities-list">
+          <span class="capabilities-title">• CORE CAPABILITIES</span>
+          <span class="capability-item">
+            <span class="cap-idx">01</span>
+            <span class="kinetic-slot"><span class="slot-primary">Full Stack Web Architecture</span><span class="slot-hover" aria-hidden="true">Full Stack Web Architecture</span></span>
+          </span>
+          <span class="capability-item">
+            <span class="cap-idx">02</span>
+            <span class="kinetic-slot"><span class="slot-primary">Scalable Software Systems</span><span class="slot-hover" aria-hidden="true">Scalable Software Systems</span></span>
+          </span>
+          <span class="capability-item">
+            <span class="cap-idx">03</span>
+            <span class="kinetic-slot"><span class="slot-primary">Creative UI/UX & Motion</span><span class="slot-hover" aria-hidden="true">Creative UI/UX & Motion</span></span>
+          </span>
+          <span class="capability-item">
+            <span class="cap-idx">04</span>
+            <span class="kinetic-slot"><span class="slot-primary">High-Speed Cloud APIs</span><span class="slot-hover" aria-hidden="true">High-Speed Cloud APIs</span></span>
+          </span>
+          <span class="capability-item">
+            <span class="cap-idx">05</span>
+            <span class="kinetic-slot"><span class="slot-primary">TypeScript & Next.js Core</span><span class="slot-hover" aria-hidden="true">TypeScript & Next.js Core</span></span>
+          </span>
+        </div>
+
+        <div class="hero-right-bottom">
+          <a href="#contact" class="btn-start-project btn-magnetic">
+            <span class="btn-magnetic-inner">
+              <span>START A PROJECT</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
+
+          <div class="hero-scroll-cue" aria-hidden="true">
+            <span class="scroll-cue-label">SCROLL TO EXPLORE</span>
+            <span class="scroll-cue-line"></span>
+          </div>
+        </div>
       </div>
 
     </section>
@@ -162,20 +244,111 @@
 
 
     <!-- ======================================================================
-         ABOUT SECTION: ARCHITECTURAL DOSSIER & INTERACTIVE CRAFT CONSOLE
+         ABOUT SECTION: ARCHITECTURAL DOSSIER, PORTRAIT & CRAFT CONSOLE
          ====================================================================== -->
     <section class="about-studio-section" id="about">
       <div class="container">
         
-        <!-- Editorial Header -->
-        <div class="about-header-editorial">
-          <span class="studio-tag">// 01 ARCHITECTURAL PHILOSOPHY & CAPABILITIES</span>
-          <h2 class="about-editorial-headline">
-            BRIDGING HIGH-TOUCH DESIGN WITH <span class="highlight">UNCOMPROMISING SOFTWARE RIGOR.</span>
-          </h2>
-          <p class="about-editorial-subtext">
-            Based in Pakistan and collaborating with global clients, luxury brands, real estate developers, and high-growth tech enterprises, I engineer bespoke digital products that eliminate the generic AI-template look and command authority in competitive markets.
-          </p>
+        <!-- 2-Column Editorial Manifesto + Interactive Live Architecture Blueprint (Zero Repeated Photos) -->
+        <div class="about-editorial-split">
+          <div class="about-manifesto-col">
+            <span class="studio-tag">// 01 ABOUT &amp; ENGINEERING PHILOSOPHY</span>
+            <h2 class="about-kinetic-headline">
+              I don't assemble templates. I architect <span class="highlight">fast, conversion-engineered web products</span> &amp; resilient full-stack software built to command authority.
+            </h2>
+            <p class="about-editorial-subtext">
+              Collaborating with global startups, luxury real estate firms, and product teams from Pakistan, I own the full stack from first wireframe to production cloud deployment—pairing bespoke Next.js / React frontends and 60fps GSAP motion with hardened Node.js, Go, and PostgreSQL backends.
+            </p>
+            <div class="about-focus-chips">
+              <span class="about-focus-chip"><span class="chip-dot"></span>6+ Years Shipping Production Code</span>
+              <span class="about-focus-chip"><span class="chip-dot"></span>End-to-End Frontend + Backend</span>
+              <span class="about-focus-chip"><span class="chip-dot"></span>Zero Templates • Hand-Crafted</span>
+              <span class="about-focus-chip"><span class="chip-dot"></span>Global Remote Collaboration</span>
+            </div>
+          </div>
+
+          <div class="about-blueprint-col">
+            <div class="about-blueprint-card">
+              <div class="bp-header">
+                <div class="bp-title-group">
+                  <span class="bp-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="bp-filename">akbar-ali.sys // architecture.ts</span>
+                </div>
+                <span class="bp-live-pill"><span class="status-dot"></span>PROD READY</span>
+              </div>
+
+              <!-- Interactive Layer Switcher -->
+              <div class="bp-tabs" role="tablist" aria-label="Architecture Layer Inspector">
+                <button type="button" class="bp-tab-btn active" data-bp-layer="frontend" role="tab" aria-selected="true">01 FRONTEND</button>
+                <button type="button" class="bp-tab-btn" data-bp-layer="backend" role="tab" aria-selected="false">02 BACKEND</button>
+                <button type="button" class="bp-tab-btn" data-bp-layer="infra" role="tab" aria-selected="false">03 EDGE &amp; INFRA</button>
+              </div>
+
+              <!-- Crisp Animated SVG Signal Architecture Flow -->
+              <div class="bp-diagram-wrap">
+                <svg class="bp-diagram-svg" viewBox="0 0 440 112" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Full stack architecture pipeline diagram">
+                  <!-- Connector Signal Paths -->
+                  <path d="M100 56 H128" stroke="rgba(255,255,255,0.16)" stroke-width="1.6"/>
+                  <path d="M100 56 H128" class="bp-signal-line" stroke="#FF5500" stroke-width="2" stroke-dasharray="6 9"/>
+                  <path d="M218 56 H246" stroke="rgba(255,255,255,0.16)" stroke-width="1.6"/>
+                  <path d="M218 56 H246" class="bp-signal-line" stroke="#FF5500" stroke-width="2" stroke-dasharray="6 9"/>
+                  <path d="M332 56 H356" stroke="rgba(255,255,255,0.16)" stroke-width="1.6"/>
+                  <path d="M332 56 H356" class="bp-signal-line" stroke="#10B981" stroke-width="2" stroke-dasharray="6 9"/>
+
+                  <!-- Node 1: UI & Motion -->
+                  <g class="bp-node is-active" data-bp-node="frontend">
+                    <rect x="4" y="22" width="96" height="68" rx="10" fill="#121622" stroke="rgba(255,255,255,0.18)" stroke-width="1.3"/>
+                    <text x="52" y="51" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">UI + MOTION</text>
+                    <text x="52" y="70" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">Next • GSAP</text>
+                  </g>
+
+                  <!-- Node 2: API Engine -->
+                  <g class="bp-node" data-bp-node="backend">
+                    <rect x="128" y="22" width="90" height="68" rx="10" fill="#121622" stroke="rgba(255,255,255,0.18)" stroke-width="1.3"/>
+                    <text x="173" y="51" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">API CORE</text>
+                    <text x="173" y="70" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">Node • Go</text>
+                  </g>
+
+                  <!-- Node 3: Data Layer -->
+                  <g class="bp-node" data-bp-node="backend">
+                    <rect x="246" y="22" width="86" height="68" rx="10" fill="#121622" stroke="rgba(255,255,255,0.18)" stroke-width="1.3"/>
+                    <text x="289" y="51" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">DATA</text>
+                    <text x="289" y="70" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">PG • Redis</text>
+                  </g>
+
+                  <!-- Node 4: Edge Deploy -->
+                  <g class="bp-node" data-bp-node="infra">
+                    <rect x="356" y="22" width="80" height="68" rx="10" fill="#121622" stroke="rgba(255,255,255,0.18)" stroke-width="1.3"/>
+                    <text x="396" y="51" text-anchor="middle" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">EDGE</text>
+                    <text x="396" y="70" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">99+ CWV</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Live Architecture Spec Codeblock -->
+              <pre class="bp-code-view" id="bp-code-output"><code><span class="c-kw">export const</span> <span class="c-id">frontendSpec</span> = {
+  framework: <span class="c-str">"Next.js 15 + React 19 + TypeScript"</span>,
+  motion:    <span class="c-str">"GSAP 3 + Lenis (GPU-only 60/120fps)"</span>,
+  vitals:    { lcp: <span class="c-num">"&lt; 0.9s"</span>, cls: <span class="c-num">0.000</span>, score: <span class="c-num">99</span> },
+  templates: <span class="c-bool">false</span> <span class="c-cmt">// 100% custom engineered</span>
+};</code></pre>
+
+              <div class="bp-footer-stats">
+                <div class="bp-stat">
+                  <span class="bp-stat-k">ZERO BLOAT</span>
+                  <span class="bp-stat-v">100% Custom</span>
+                </div>
+                <div class="bp-stat">
+                  <span class="bp-stat-k">TYPE SAFETY</span>
+                  <span class="bp-stat-v">End-to-End</span>
+                </div>
+                <div class="bp-stat">
+                  <span class="bp-stat-k">FRAME RATE</span>
+                  <span class="bp-stat-v">Locked 60FPS</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Interactive Architecture & Craft Console -->
@@ -188,25 +361,25 @@
             <button class="console-tab-btn active" data-target-panel="panel-web">
               <span class="tab-index">[01] PRIMARY CRAFT</span>
               <span class="tab-title">Bespoke Web Development</span>
-              <span class="tab-summary">Conversion platforms for enterprise SaaS, luxury real estate & brands</span>
+              <span class="tab-summary">Conversion platforms for enterprise SaaS, luxury real estate &amp; brands</span>
             </button>
 
             <button class="console-tab-btn" data-target-panel="panel-software">
               <span class="tab-index">[02] CORE ENGINEERING</span>
-              <span class="tab-title">Software & Systems</span>
-              <span class="tab-summary">Resilient APIs, microservices & real-time telemetry</span>
+              <span class="tab-title">Software &amp; Systems</span>
+              <span class="tab-summary">Resilient APIs, microservices &amp; real-time telemetry</span>
             </button>
 
             <button class="console-tab-btn" data-target-panel="panel-motion">
               <span class="tab-index">[03] AESTHETIC PHYSICS</span>
-              <span class="tab-title">UI/UX & Motion Direction</span>
-              <span class="tab-summary">60FPS smooth inertia, GSAP ScrollTrigger & WebGL</span>
+              <span class="tab-title">UI/UX &amp; Motion Direction</span>
+              <span class="tab-summary">60FPS smooth inertia, GSAP ScrollTrigger &amp; WebGL</span>
             </button>
 
             <button class="console-tab-btn" data-target-panel="panel-perf">
               <span class="tab-index">[04] SPEED BENCHMARKS</span>
-              <span class="tab-title">Core Web Vitals & SEO</span>
-              <span class="tab-summary">99+ Google Lighthouse, sub-second paints & zero shift</span>
+              <span class="tab-title">Core Web Vitals &amp; SEO</span>
+              <span class="tab-summary">99+ Google Lighthouse, sub-second paints &amp; zero shift</span>
             </button>
           </div>
 
@@ -220,20 +393,35 @@
                 <span class="panel-metric-pill">★ 99+ LIGHTHOUSE SPEED</span>
               </div>
               <h3 class="panel-headline">
-                Bespoke Client Portfolios Engineered for Real Estate, Luxury Retail, FinTech & SaaS
+                Bespoke Client Portfolios Engineered for Real Estate, Luxury Retail, FinTech &amp; SaaS
               </h3>
               <p class="panel-body-text">
                 Generic drag-and-drop builders destroy brand credibility. I engineer every client web application from raw code using Next.js 15, TypeScript, and modern CSS architecture—ensuring instant page transitions, fluid typography, and frictionless customer conversion funnels.
               </p>
               
+              <div class="panel-spec-strip">
+                <div class="panel-spec-cell">
+                  <span class="spec-k">TARGET LCP</span>
+                  <span class="spec-v">&lt; 0.9s</span>
+                </div>
+                <div class="panel-spec-cell">
+                  <span class="spec-k">LIGHTHOUSE</span>
+                  <span class="spec-v">98+ / 100</span>
+                </div>
+                <div class="panel-spec-cell">
+                  <span class="spec-k">CODEBASE</span>
+                  <span class="spec-v">100% Custom</span>
+                </div>
+              </div>
+
               <div class="panel-deliverables-box">
-                <span class="deliverables-title">// PRODUCTION DELIVERABLES & INTEGRATIONS</span>
+                <span class="deliverables-title">// PRODUCTION DELIVERABLES &amp; INTEGRATIONS</span>
                 <div class="deliverables-list">
-                  <span>High-Converting Lead & Booking Engines</span>
-                  <span>Interactive 3D Real Estate & Penthouse Tours</span>
+                  <span>High-Converting Lead &amp; Booking Engines</span>
+                  <span>Interactive 3D Real Estate &amp; Penthouse Tours</span>
                   <span>Stripe Global Multi-Currency Checkout</span>
                   <span>Headless CMS with Instant Edge Previews</span>
-                  <span>Dynamic OpenGraph & Automated Social Cards</span>
+                  <span>Dynamic OpenGraph &amp; Automated Social Cards</span>
                   <span>Full Cross-Device Fluid Responsive Grid</span>
                 </div>
               </div>
@@ -254,25 +442,40 @@
             <!-- Panel 2: Software Development -->
             <div class="console-panel-view" id="panel-software">
               <div class="panel-tag-row">
-                <span class="studio-tag">// DOMAIN 02: DISTRIBUTED SOFTWARE & BACKEND</span>
+                <span class="studio-tag">// DOMAIN 02: DISTRIBUTED SOFTWARE &amp; BACKEND</span>
                 <span class="panel-metric-pill">★ SUB-50MS API LATENCY</span>
               </div>
               <h3 class="panel-headline">
-                Deterministic Cloud Microservices, High-Throughput Engines & Real-Time Telemetry
+                Deterministic Cloud Microservices, High-Throughput Engines &amp; Real-Time Telemetry
               </h3>
               <p class="panel-body-text">
                 When web applications demand mission-critical data processing, I architect robust backend systems using Go, Node.js, and Python. Designed with asynchronous event loops, message queues, and bulletproof database indexing to handle spike traffic without breaking.
               </p>
               
+              <div class="panel-spec-strip">
+                <div class="panel-spec-cell">
+                  <span class="spec-k">API P95</span>
+                  <span class="spec-v">&lt; 45ms</span>
+                </div>
+                <div class="panel-spec-cell">
+                  <span class="spec-k">DATA INTEGRITY</span>
+                  <span class="spec-v">ACID Safe</span>
+                </div>
+                <div class="panel-spec-cell">
+                  <span class="spec-k">RUNTIME</span>
+                  <span class="spec-v">Docker Ready</span>
+                </div>
+              </div>
+
               <div class="panel-deliverables-box">
                 <span class="deliverables-title">// ARCHITECTURAL SPECIFICATIONS</span>
                 <div class="deliverables-list">
                   <span>Sub-10ms WebSockets Real-Time Data Streaming</span>
-                  <span>Redis Pub/Sub Message Broker & Cache Layer</span>
-                  <span>Containerized Docker & Kubernetes Deployment</span>
-                  <span>Automated ACID Transactions & Zero-Loss Queues</span>
-                  <span>JWT & Zero-Knowledge Identity Access Tokens</span>
-                  <span>OpenTelemetry Distributed Tracing & Health Alerts</span>
+                  <span>Redis Pub/Sub Message Broker &amp; Cache Layer</span>
+                  <span>Containerized Docker &amp; Kubernetes Deployment</span>
+                  <span>Automated ACID Transactions &amp; Zero-Loss Queues</span>
+                  <span>JWT &amp; Zero-Knowledge Identity Access Tokens</span>
+                  <span>OpenTelemetry Distributed Tracing &amp; Health Alerts</span>
                 </div>
               </div>
 
@@ -296,14 +499,29 @@
                 <span class="panel-metric-pill">★ 60FPS FLUID RENDERING</span>
               </div>
               <h3 class="panel-headline">
-                Micro-Interactions, Smooth Scroll Physics & Awwwards-Tier Art Direction
+                Micro-Interactions, Smooth Scroll Physics &amp; Awwwards-Tier Art Direction
               </h3>
               <p class="panel-body-text">
                 Animation must serve a purpose: guiding the user's focus, reinforcing brand prestige, and providing tangible feedback. I implement hardware-accelerated GSAP ScrollTrigger timelines and smooth inertia scrolling that delight visitors without causing layout shifts or jank.
               </p>
               
+              <div class="panel-spec-strip">
+                <div class="panel-spec-cell">
+                  <span class="spec-k">FRAME BUDGET</span>
+                  <span class="spec-v">60FPS GPU</span>
+                </div>
+                <div class="panel-spec-cell">
+                  <span class="spec-k">LAYOUT SHIFT</span>
+                  <span class="spec-v">CLS 0.000</span>
+                </div>
+                <div class="panel-spec-cell">
+                  <span class="spec-k">ACCESSIBILITY</span>
+                  <span class="spec-v">Reduced-Motion</span>
+                </div>
+              </div>
+
               <div class="panel-deliverables-box">
-                <span class="deliverables-title">// MOTION & INTERACTION TECHNIQUES</span>
+                <span class="deliverables-title">// MOTION &amp; INTERACTION TECHNIQUES</span>
                 <div class="deliverables-list">
                   <span>GSAP ScrollTrigger Scroll-Tied Visual Sequences</span>
                   <span>Lenis Inertia Smooth Physics Scroll Engine</span>
@@ -333,12 +551,27 @@
                 <span class="panel-metric-pill">★ 100/100 AUDIT SCORE</span>
               </div>
               <h3 class="panel-headline">
-                Uncompromising Load Velocity, Perfect Core Web Vitals & Search Authority
+                Uncompromising Load Velocity, Perfect Core Web Vitals &amp; Search Authority
               </h3>
               <p class="panel-body-text">
                 Every millisecond of delay costs revenue and rankings. Every line of code is optimized for raw execution speed: next-gen image compression (AVIF/WebP), zero unused JavaScript payloads, semantic HTML5 structure, and edge-cached server responses across global CDNs.
               </p>
               
+              <div class="panel-spec-strip">
+                <div class="panel-spec-cell">
+                  <span class="spec-k">WEB VITALS</span>
+                  <span class="spec-v">All Green</span>
+                </div>
+                <div class="panel-spec-cell">
+                  <span class="spec-k">SCHEMA</span>
+                  <span class="spec-v">JSON-LD SEO</span>
+                </div>
+                <div class="panel-spec-cell">
+                  <span class="spec-k">DELIVERY</span>
+                  <span class="spec-v">Edge Cached</span>
+                </div>
+              </div>
+
               <div class="panel-deliverables-box">
                 <span class="deliverables-title">// BENCHMARK VERIFICATION GUARANTEE</span>
                 <div class="deliverables-list">
@@ -346,8 +579,8 @@
                   <span>Largest Contentful Paint (LCP) Under 1.2 Seconds</span>
                   <span>Cumulative Layout Shift (CLS) Maintained at 0.00</span>
                   <span>Structured JSON-LD Schema Markup for Search</span>
-                  <span>Automated Static HTML Pre-Rendering & CDN Edge</span>
-                  <span>Strict Content Security Policies & SSL Encryption</span>
+                  <span>Automated Static HTML Pre-Rendering &amp; CDN Edge</span>
+                  <span>Strict Content Security Policies &amp; SSL Encryption</span>
                 </div>
               </div>
 
@@ -369,7 +602,7 @@
         <!-- Studio Metadata Ledger (Calm & Spacious 4-Item Ribbon) -->
         <div class="studio-meta-ledger">
           <div class="ledger-item">
-            <span class="ledger-label">// LOCATION & ZONE</span>
+            <span class="ledger-label">// LOCATION &amp; ZONE</span>
             <span class="ledger-value">Pakistan <span class="accent">(PKT // GMT+5)</span></span>
           </div>
           <div class="ledger-item">
@@ -378,7 +611,7 @@
           </div>
           <div class="ledger-item">
             <span class="ledger-label">// CORE DOMAINS</span>
-            <span class="ledger-value">Web Dev <span class="accent">& Software Systems</span></span>
+            <span class="ledger-value">Web Dev <span class="accent">&amp; Software Systems</span></span>
           </div>
           <div class="ledger-item">
             <span class="ledger-label">// AVAILABILITY</span>
@@ -390,409 +623,230 @@
     </section>
 
     <!-- ======================================================================
-         PROJECTS SHOWCASE: 10 WEB DEV PORTFOLIOS + 3 SOFTWARE SYSTEMS
+         PROJECTS STUDIO: INTERACTIVE INDEX + LIVE CINEMA STAGE + BENTO VIEW
          ====================================================================== -->
     <section class="projects-section" id="projects">
       <div class="container">
         
         <div class="projects-header-wrap">
           <div>
-            <span class="studio-tag" style="margin-bottom: 0.5rem;">FEATURED PORTFOLIO</span>
-            <h2 class="projects-title">SELECTED WORK & ENGINEERING</h2>
+            <span class="studio-tag" style="margin-bottom: 0.5rem;">// 02 INTERACTIVE CASE ARCHIVE</span>
+            <h2 class="projects-title">SELECTED WORK &amp; ENGINEERING</h2>
+            <p class="projects-subtitle">Hover any project to inspect live preview telemetry, switch to Bento Gallery, or click to open the full architecture case study.</p>
           </div>
 
-          <!-- Category Filters -->
-          <div class="projects-filter-bar">
-            <button class="filter-btn active" data-filter="all">ALL WORK (12)</button>
-            <button class="filter-btn" data-filter="web">WEB DEV & CLIENT SITES (9)</button>
-            <button class="filter-btn" data-filter="software">SOFTWARE SYSTEMS (3)</button>
+          <div class="projects-controls-bar">
+            <!-- Category Filters -->
+            <div class="projects-filter-bar" role="tablist" aria-label="Filter projects by discipline">
+              <button type="button" class="filter-btn active" data-filter="all">ALL (12)</button>
+              <button type="button" class="filter-btn" data-filter="web">WEB &amp; BRANDS (9)</button>
+              <button type="button" class="filter-btn" data-filter="software">SOFTWARE (3)</button>
+            </div>
+
+            <!-- View Mode Switcher -->
+            <div class="view-switcher" role="group" aria-label="Switch projects layout">
+              <button type="button" class="view-switch-btn active" data-view="index" aria-label="Interactive Index View">INDEX</button>
+              <button type="button" class="view-switch-btn" data-view="bento" aria-label="Asymmetric Bento View">BENTO</button>
+            </div>
           </div>
         </div>
 
-        <div class="projects-grid">
-          
-          <!-- ==========================================
-               9 WEB DEVELOPMENT PROJECTS (REAL WORLD CLIENTS)
-               ========================================== -->
-
-          <!-- PROJECT 1: Luxury Real Estate & Estates (Uniform Grid Card) -->
-          <div class="project-card" data-category="web">
-            <div class="project-thumb-box">
-              <span class="project-badge-type">WEB DEV // LUXURY REAL ESTATE</span>
-              <img src="assets/images/web-real-estate.jpg" alt="Elysian Living Architectural Estates and Penthouses">
-            </div>
-            <div class="project-content">
-              <span class="tag-dim">// 01 ARCHITECTURAL PROPERTIES</span>
-              <h3 class="project-title">Elysian Living Estates & Penthouse Portal</h3>
-              <p class="project-desc">
-                Conversion-focused architectural realty portal featuring interactive 3D floor plan inspection, GIS neighborhood amenity mapping, VIP private showing scheduler, and real-time mortgage qualification calculator.
-              </p>
-              <div class="project-pills">
-                <span class="project-pill">Next.js 15</span>
-                <span class="project-pill">Three.js</span>
-                <span class="project-pill">Mapbox GL</span>
-                <span class="project-pill">Framer Motion</span>
-                <span class="project-pill">Prisma</span>
-                <span class="project-pill">Tailwind CSS</span>
-              </div>
-              <div class="project-card-footer">
-                <a href="#contact" class="project-btn-link">EXPLORE CASE STUDY →</a>
-                <span class="tag-dim">REAL ESTATE</span>
-              </div>
-            </div>
+        <!-- VIEW 1: Awwwards Interactive Index + Sticky Cinema Preview Stage -->
+        <div id="projects-index-view" class="projects-index-layout">
+          <div id="project-index-list" class="project-index-list" aria-label="Project archive list">
+            <!-- Populated dynamically by js/projects.js -->
           </div>
 
-          <!-- PROJECT 2: Michelin-Star Restaurant & Dining (Web Dev) -->
-          <div class="project-card" data-category="web">
-            <div class="project-thumb-box">
-              <span class="project-badge-type">WEB DEV // HOSPITALITY & DINING</span>
-              <img src="assets/images/web-restaurant.jpg" alt="Nocturne Culinary Atelier Fine Dining Experience">
-            </div>
-            <div class="project-content">
-              <span class="tag-dim">// 02 CULINARY ATELIER</span>
-              <h3 class="project-title">Nocturne Atelier Fine Dining Experience</h3>
-              <p class="project-desc">
-                Sensory editorial web experience for a contemporary fine dining atelier. Includes an interactive tasting menu with allergy filters, live table reservation integration, and sommelier wine pairing notes.
-              </p>
-              <div class="project-pills">
-                <span class="project-pill">React 19</span>
-                <span class="project-pill">GSAP</span>
-                <span class="project-pill">Tailwind CSS</span>
-                <span class="project-pill">OpenTable API</span>
-                <span class="project-pill">Stripe</span>
+          <aside class="project-stage-sticky" aria-label="Active project preview">
+            <div class="stage-monitor-card">
+              <div class="visual-chrome-bar">
+                <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span id="stage-preview-route" class="chrome-route">elysian-estates.com // interactive-portal</span>
               </div>
-              <div class="project-card-footer">
-                <a href="#contact" class="project-btn-link">VIEW LIVE DEMO →</a>
-                <span class="tag-dim">HOSPITALITY</span>
-              </div>
-            </div>
-          </div>
 
-          <!-- PROJECT 3: Corporate Law Firm & Legal Counsel (Web Dev) -->
-          <div class="project-card" data-category="web">
-            <div class="project-thumb-box">
-              <span class="project-badge-type">WEB DEV // LEGAL COUNSEL</span>
-              <img src="assets/images/web-law-firm.jpg" alt="Lexington & Vance Corporate Legal Counsel Platform">
-            </div>
-            <div class="project-content">
-              <span class="tag-dim">// 03 CORPORATE LITIGATION</span>
-              <h3 class="project-title">Lexington & Vance Legal Counsel Platform</h3>
-              <p class="project-desc">
-                Authoritative legal corporate platform with partner litigation profiles, arbitration case precedent archive, encrypted client intake forms, and automated consultation scheduling.
-              </p>
-              <div class="project-pills">
-                <span class="project-pill">Next.js 15</span>
-                <span class="project-pill">TypeScript</span>
-                <span class="project-pill">Supabase</span>
-                <span class="project-pill">Tailwind CSS</span>
-                <span class="project-pill">Cal.com API</span>
+              <div class="stage-media-box">
+                <img id="stage-preview-img" src="assets/images/web-real-estate.jpg" alt="Elysian Living Estates preview" loading="lazy" decoding="async">
+                <div class="visual-media-scrim" aria-hidden="true"></div>
+                <span id="stage-preview-badge" class="stage-metric-badge">99 LIGHTHOUSE • +64% VIP SHOWINGS</span>
               </div>
-              <div class="project-card-footer">
-                <a href="#contact" class="project-btn-link">VIEW CASE STUDY →</a>
-                <span class="tag-dim">LAW FIRM</span>
-              </div>
-            </div>
-          </div>
 
-          <!-- PROJECT 4: Swiss Haute Horlogerie / Watch Store (Web Dev) -->
-          <div class="project-card" data-category="web">
-            <div class="project-thumb-box">
-              <span class="project-badge-type">WEB DEV // HAUTE HORLOGERIE</span>
-              <img src="assets/images/web-luxury-watch.jpg" alt="Kronos Atelier Bespoke Timepieces Atelier">
-            </div>
-            <div class="project-content">
-              <span class="tag-dim">// 04 BESPOKE TIMEPIECES</span>
-              <h3 class="project-title">Kronos Atelier Luxury Watch Atelier</h3>
-              <p class="project-desc">
-                High-touch luxury commerce experience featuring real-time 3D watch strap and bezel customization, limited-edition drop waitlists, Stripe checkout, and serial number authenticity verification.
-              </p>
-              <div class="project-pills">
-                <span class="project-pill">Next.js</span>
-                <span class="project-pill">Three.js</span>
-                <span class="project-pill">Stripe Payments</span>
-                <span class="project-pill">Zustand</span>
-                <span class="project-pill">Tailwind CSS</span>
-              </div>
-              <div class="project-card-footer">
-                <a href="#contact" class="project-btn-link">VIEW LIVE DEMO →</a>
-                <span class="tag-dim">E-COMMERCE</span>
+              <div class="stage-info-body">
+                <span id="stage-preview-cat" class="tag-dim">// 01 LUXURY REAL ESTATE</span>
+                <h3 id="stage-preview-title" class="stage-title">Elysian Living Estates &amp; Penthouse Portal</h3>
+                <p id="stage-preview-summary" class="stage-summary">
+                  Conversion-engineered architectural realty portal with interactive 3D floor-plan inspection, GIS neighborhood mapping, VIP showing scheduler, and instant mortgage qualification.
+                </p>
+                <div id="stage-preview-pills" class="project-pills"></div>
+                <button type="button" id="stage-open-drawer" class="btn-stage-inspect" data-project-id="elysian-living">
+                  <span>OPEN FULL CASE STUDY</span>
+                  <span aria-hidden="true">→</span>
+                </button>
               </div>
             </div>
-          </div>
-
-          <!-- PROJECT 5: Creative Experience Agency (Web Dev) -->
-          <div class="project-card" data-category="web">
-            <div class="project-thumb-box">
-              <span class="project-badge-type">WEB DEV // CREATIVE AGENCY</span>
-              <img src="assets/images/web-creative-agency.jpg" alt="Verve & Co Brand Experience Studio">
-            </div>
-            <div class="project-content">
-              <span class="tag-dim">// 05 AWWWARDS-TIER SHOWCASE</span>
-              <h3 class="project-title">Verve & Co. Brand Experience Studio</h3>
-              <p class="project-desc">
-                Awwwards-tier interactive agency website featuring WebGL cursor distortion shaders, smooth Lenis inertia scrolling, case study choreography, and sound-reactive micro-interactions.
-              </p>
-              <div class="project-pills">
-                <span class="project-pill">GSAP</span>
-                <span class="project-pill">WebGL</span>
-                <span class="project-pill">Lenis Scroll</span>
-                <span class="project-pill">Vite</span>
-                <span class="project-pill">CSS Modules</span>
-              </div>
-              <div class="project-card-footer">
-                <a href="#contact" class="project-btn-link">VIEW LIVE DEMO →</a>
-                <span class="tag-dim">AGENCY</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- PROJECT 6: Architecture & Interior Living Spaces (Web Dev) -->
-          <div class="project-card" data-category="web">
-            <div class="project-thumb-box">
-              <span class="project-badge-type">WEB DEV // ARCHITECTURE</span>
-              <img src="assets/images/web-architecture.jpg" alt="Monoform Architectural Living Spaces">
-            </div>
-            <div class="project-content">
-              <span class="tag-dim">// 06 ARCHITECTURAL LIVING</span>
-              <h3 class="project-title">Monoform Living Architecture Portfolio</h3>
-              <p class="project-desc">
-                Clean editorial architectural showcase with high-resolution responsive masonry grid, interactive blueprint inspection slider, project timeline stories, and private inquiry funnel.
-              </p>
-              <div class="project-pills">
-                <span class="project-pill">Next.js 15</span>
-                <span class="project-pill">TypeScript</span>
-                <span class="project-pill">Framer Motion</span>
-                <span class="project-pill">Tailwind CSS</span>
-                <span class="project-pill">Vercel</span>
-              </div>
-              <div class="project-card-footer">
-                <a href="#contact" class="project-btn-link">VIEW CASE STUDY →</a>
-                <span class="tag-dim">ARCHITECTURE</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- PROJECT 7: Elite Fitness & Biohacking Club (Web Dev) -->
-          <div class="project-card" data-category="web">
-            <div class="project-thumb-box">
-              <span class="project-badge-type">WEB DEV // WELLNESS CLUB</span>
-              <img src="assets/images/web-fitness.jpg" alt="AeroFit Private Performance Club">
-            </div>
-            <div class="project-content">
-              <span class="tag-dim">// 07 ATHLETIC PERFORMANCE</span>
-              <h3 class="project-title">AeroFit Biohacking & Athletic Club</h3>
-              <p class="project-desc">
-                High-energy web platform for an elite fitness club with private trainer availability calendar, membership tier onboarding, class registration engine, and member telemetry portal.
-              </p>
-              <div class="project-pills">
-                <span class="project-pill">React</span>
-                <span class="project-pill">Node.js</span>
-                <span class="project-pill">Tailwind CSS</span>
-                <span class="project-pill">Stripe Billing</span>
-                <span class="project-pill">WebSockets</span>
-              </div>
-              <div class="project-card-footer">
-                <a href="#contact" class="project-btn-link">VIEW LIVE DEMO →</a>
-                <span class="tag-dim">WELLNESS</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- PROJECT 8: Private Wealth & Family Office (Web Dev) -->
-          <div class="project-card" data-category="web">
-            <div class="project-thumb-box">
-              <span class="project-badge-type">WEB DEV // WEALTH ADVISORY</span>
-              <img src="assets/images/web-wealth-management.jpg" alt="Apex Capital Private Wealth Advisory">
-            </div>
-            <div class="project-content">
-              <span class="tag-dim">// 08 INSTITUTIONAL WEALTH</span>
-              <h3 class="project-title">Apex Capital Private Family Office</h3>
-              <p class="project-desc">
-                Institutional wealth advisory portal featuring interactive asset allocation visualizer, historical market yield charts, multi-factor authenticated client vault, and research library.
-              </p>
-              <div class="project-pills">
-                <span class="project-pill">TypeScript</span>
-                <span class="project-pill">Next.js</span>
-                <span class="project-pill">Chart.js</span>
-                <span class="project-pill">Tailwind CSS</span>
-                <span class="project-pill">FastAPI</span>
-              </div>
-              <div class="project-card-footer">
-                <a href="#contact" class="project-btn-link">VIEW CASE STUDY →</a>
-                <span class="tag-dim">WEALTH ADVISORY</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- PROJECT 9: SaaS Collaborative Workspace (Web Dev) -->
-          <div class="project-card" data-category="web">
-            <div class="project-thumb-box">
-              <span class="project-badge-type">WEB DEV // SAAS PRODUCT</span>
-              <img src="assets/images/web-saas-platform.jpg" alt="PulseCloud Collaborative Team Platform">
-            </div>
-            <div class="project-content">
-              <span class="tag-dim">// 09 COLLABORATIVE WORKSPACE</span>
-              <h3 class="project-title">PulseCloud Enterprise SaaS Platform</h3>
-              <p class="project-desc">
-                Conversion-optimized product marketing web application with live interactive sandbox demo, tiered pricing calculator, feature comparison matrix, and seamless sign-up flow.
-              </p>
-              <div class="project-pills">
-                <span class="project-pill">Next.js 15</span>
-                <span class="project-pill">React 19</span>
-                <span class="project-pill">Tailwind CSS</span>
-                <span class="project-pill">Framer Motion</span>
-                <span class="project-pill">Stripe</span>
-              </div>
-              <div class="project-card-footer">
-                <a href="#contact" class="project-btn-link">VIEW LIVE DEMO →</a>
-                <span class="tag-dim">SAAS PLATFORM</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- ==========================================
-               3 SOFTWARE DEVELOPMENT PROJECTS (BACKEND & SYSTEMS)
-               ========================================== -->
-
-          <!-- PROJECT 10: DevPulse Cloud DevOps Infrastructure (Software Dev) -->
-          <div class="project-card" data-category="software">
-            <div class="project-thumb-box">
-              <span class="project-badge-type">SOFTWARE // CLOUD & DEVOPS</span>
-              <img src="assets/images/project-1-logistics.jpg" style="filter: hue-rotate(60deg) contrast(1.15);" alt="DevPulse Cloud Infrastructure Telemetry Engine">
-            </div>
-            <div class="project-content">
-              <span class="tag-dim">// 10 CONTAINER TELEMETRY ENGINE</span>
-              <h3 class="project-title">DevPulse Cloud Infrastructure Engine</h3>
-              <p class="project-desc">
-                Kubernetes cluster monitoring software backend providing real-time pod health telemetry, memory allocation graphs, automated canary deployments, and Prometheus log aggregation.
-              </p>
-              <div class="project-pills">
-                <span class="project-pill">Go Backend</span>
-                <span class="project-pill">Kubernetes</span>
-                <span class="project-pill">Prometheus</span>
-                <span class="project-pill">Docker</span>
-                <span class="project-pill">Grafana</span>
-              </div>
-              <div class="project-card-footer">
-                <a href="#contact" class="project-btn-link">VIEW ARCHITECTURE →</a>
-                <span class="tag-dim">DEVOPS SOFTWARE</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- PROJECT 11: Synapse AI Neural Workspace (Software Dev) -->
-          <div class="project-card" data-category="software">
-            <div class="project-thumb-box">
-              <span class="project-badge-type">SOFTWARE // AI PLATFORM</span>
-              <img src="assets/images/project-2-ai.jpg" alt="Synapse AI Neural Workspace Developer Platform">
-            </div>
-            <div class="project-content">
-              <span class="tag-dim">// 11 NEURAL INTELLIGENCE RUNTIME</span>
-              <h3 class="project-title">Synapse AI Neural Workspace Platform</h3>
-              <p class="project-desc">
-                Developer software runtime featuring interactive transformer layer visualization, sub-millisecond inference telemetry, in-browser code editor, and cluster health monitoring.
-              </p>
-              <div class="project-pills">
-                <span class="project-pill">Python</span>
-                <span class="project-pill">FastAPI</span>
-                <span class="project-pill">C++ Inference</span>
-                <span class="project-pill">WebSockets</span>
-                <span class="project-pill">React 19</span>
-              </div>
-              <div class="project-card-footer">
-                <a href="#contact" class="project-btn-link">VIEW ARCHITECTURE →</a>
-                <span class="tag-dim">AI SOFTWARE</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- PROJECT 12: Quantum Trader FinTech Terminal (Software Dev) -->
-          <div class="project-card" data-category="software">
-            <div class="project-thumb-box">
-              <span class="project-badge-type">SOFTWARE // FINTECH SYSTEMS</span>
-              <img src="assets/images/project-3-fintech.jpg" alt="Quantum Trader High-Frequency Financial Terminal">
-            </div>
-            <div class="project-content">
-              <span class="tag-dim">// 12 ASSET TRADING SOFTWARE</span>
-              <h3 class="project-title">Quantum Trader Financial Terminal</h3>
-              <p class="project-desc">
-                High-frequency asset trading software engine featuring real-time Level 2 order book execution, sub-10ms WebSockets ticker, Canvas 2D candlestick charting, and automated risk control.
-              </p>
-              <div class="project-pills">
-                <span class="project-pill">TypeScript</span>
-                <span class="project-pill">Node.js</span>
-                <span class="project-pill">WebSockets</span>
-                <span class="project-pill">Canvas 2D</span>
-                <span class="project-pill">Redis</span>
-              </div>
-              <div class="project-card-footer">
-                <a href="#contact" class="project-btn-link">VIEW CASE STUDY →</a>
-                <span class="tag-dim">TRADING TERMINAL</span>
-              </div>
-            </div>
-          </div>
-
+          </aside>
         </div>
+
+        <!-- VIEW 2: Asymmetric Editorial Bento Grid -->
+        <div id="projects-bento-view" class="projects-bento-view is-hidden">
+          <div id="projects-bento-grid" class="projects-bento-grid">
+            <!-- Populated dynamically by js/projects.js -->
+          </div>
+        </div>
+
       </div>
     </section>
 
     <!-- ======================================================================
-         EXPERIENCE / BACKGROUND CARD STACK (Light Floating Card on Dark)
+         EXPERIENCE: CAREER TRAJECTORY & SCALABLE SYSTEMS TIMELINE
          ====================================================================== -->
     <section class="experience-section" id="experience">
       <div class="container">
         <div class="experience-card-elevated">
-          
+
           <div class="experience-card-header">
-            <span class="studio-tag" style="color: var(--color-amber-vibrant); margin-bottom: 0.5rem;">CAREER TRAJECTORY</span>
-            <h2>Turning Ideas into <span>Scalable Systems</span></h2>
+            <div class="exp-header-left">
+              <span class="studio-tag" style="margin-bottom: 0.5rem;">// 03 CAREER TRAJECTORY</span>
+              <h2>Turning Ideas into <span>Scalable Systems</span></h2>
+              <p class="exp-header-sub">
+                Six years of shipping production web platforms, distributed APIs, and conversion-driven interfaces for international founders and product teams.
+              </p>
+            </div>
+            <div class="exp-header-stats">
+              <div class="exp-stat-pill">
+                <span class="exp-stat-num">6+ YRS</span>
+                <span class="exp-stat-lbl">PRODUCTION</span>
+              </div>
+              <div class="exp-stat-pill">
+                <span class="exp-stat-num">25+</span>
+                <span class="exp-stat-lbl">SHIPPED BUILDS</span>
+              </div>
+              <div class="exp-stat-pill">
+                <span class="exp-stat-num">GLOBAL</span>
+                <span class="exp-stat-lbl">REMOTE CLIENTS</span>
+              </div>
+            </div>
           </div>
 
-          <div class="experience-list">
-            <!-- Row 1 -->
-            <div class="experience-row">
-              <div>
-                <div class="exp-role-title">Full Stack Systems Architect</div>
-                <div class="exp-company">Enterprise SaaS & Web</div>
-              </div>
-              <div class="exp-desc">
-                Architecting high-performance web applications, distributed APIs, and scalable design systems for international clients.
-              </div>
-              <div class="exp-period">2024 — Present</div>
+          <div class="experience-timeline">
+            <!-- Scrubbed Vertical Progress Rail -->
+            <div class="exp-rail-track" aria-hidden="true">
+              <div id="experience-rail-fill" class="exp-rail-fill"></div>
             </div>
 
-            <!-- Row 2 -->
-            <div class="experience-row">
-              <div>
-                <div class="exp-role-title">Senior Creative Engineer</div>
-                <div class="exp-company">PixelCraft Studio</div>
+            <!-- Milestone 01 -->
+            <article class="exp-milestone-card is-current">
+              <div class="exp-node-marker" aria-hidden="true"></div>
+              <div class="exp-milestone-top">
+                <div>
+                  <div class="exp-role-title">Full Stack Systems Architect</div>
+                  <div class="exp-company">Independent Studio &amp; Enterprise SaaS</div>
+                </div>
+                <div class="exp-period-group">
+                  <span class="exp-live-badge"><span class="status-dot"></span>CURRENT</span>
+                  <span class="exp-period-pill">2024 — PRESENT</span>
+                </div>
               </div>
-              <div class="exp-desc">
-                Delivering high-end interactive websites, micro-motion animations, and bespoke web apps with Next.js and TypeScript.
+              <p class="exp-desc">
+                Leading end-to-end architecture and creative frontend engineering for global SaaS products, luxury real estate portals, and high-throughput API platforms.
+              </p>
+              <ul class="exp-impact-list">
+                <li>Architected multi-tenant Next.js 15 &amp; TypeScript platforms with sub-second LCP (&lt; 0.9s) and 99+ Lighthouse audits.</li>
+                <li>Built resilient Node.js, Go, and PostgreSQL / Redis backends handling real-time WebSockets and Stripe billing pipelines.</li>
+                <li>Designed custom GSAP + Lenis motion systems engineered for locked 60/120fps desktop and mobile fluidity.</li>
+              </ul>
+              <div class="exp-milestone-footer">
+                <div class="project-pills" style="margin: 0;">
+                  <span class="project-pill">Next.js 15</span>
+                  <span class="project-pill">TypeScript</span>
+                  <span class="project-pill">Node.js</span>
+                  <span class="project-pill">Go</span>
+                  <span class="project-pill">PostgreSQL</span>
+                  <span class="project-pill">GSAP 3</span>
+                </div>
+                <span class="exp-outcome-tag">99+ LIGHTHOUSE • SUB-45MS API</span>
               </div>
-              <div class="exp-period">2022 — 2024</div>
-            </div>
+            </article>
 
-            <!-- Row 3 -->
-            <div class="experience-row">
-              <div>
-                <div class="exp-role-title">Full Stack Developer</div>
-                <div class="exp-company">Agency & Freelance</div>
+            <!-- Milestone 02 -->
+            <article class="exp-milestone-card">
+              <div class="exp-node-marker" aria-hidden="true"></div>
+              <div class="exp-milestone-top">
+                <div>
+                  <div class="exp-role-title">Senior Creative Engineer</div>
+                  <div class="exp-company">PixelCraft Digital Studio</div>
+                </div>
+                <div class="exp-period-group">
+                  <span class="exp-period-pill">2022 — 2024</span>
+                </div>
               </div>
-              <div class="exp-desc">
-                Building responsive marketing platforms, custom dashboards, e-commerce stores, and high-converting landing pages.
+              <p class="exp-desc">
+                Owned frontend architecture, motion direction, and performance optimization across 15+ flagship agency, hospitality, fintech, and luxury commerce launches.
+              </p>
+              <ul class="exp-impact-list">
+                <li>Engineered reusable design-token component systems cutting feature delivery time by 3.7x across client teams.</li>
+                <li>Eliminated heavy builder bloat and reduced average client page load times from 3.4s down to under 1.0s.</li>
+                <li>Integrated Headless CMS workflows, interactive 3D previews, and automated conversion booking funnels.</li>
+              </ul>
+              <div class="exp-milestone-footer">
+                <div class="project-pills" style="margin: 0;">
+                  <span class="project-pill">React</span>
+                  <span class="project-pill">Next.js</span>
+                  <span class="project-pill">Tailwind CSS</span>
+                  <span class="project-pill">Three.js</span>
+                  <span class="project-pill">Stripe</span>
+                  <span class="project-pill">Headless CMS</span>
+                </div>
+                <span class="exp-outcome-tag">15+ FLAGSHIP LAUNCHES</span>
               </div>
-              <div class="exp-period">2020 — 2022</div>
-            </div>
+            </article>
+
+            <!-- Milestone 03 -->
+            <article class="exp-milestone-card">
+              <div class="exp-node-marker" aria-hidden="true"></div>
+              <div class="exp-milestone-top">
+                <div>
+                  <div class="exp-role-title">Full Stack Web Developer</div>
+                  <div class="exp-company">Agency &amp; Global Freelance</div>
+                </div>
+                <div class="exp-period-group">
+                  <span class="exp-period-pill">2020 — 2022</span>
+                </div>
+              </div>
+              <p class="exp-desc">
+                Delivered custom marketing platforms, analytics dashboards, e-commerce storefronts, and REST API integrations for startups and businesses across the US, UK, and MENA.
+              </p>
+              <ul class="exp-impact-list">
+                <li>Built pixel-accurate responsive interfaces directly from Figma with strict WCAG AA contrast and semantic HTML5.</li>
+                <li>Developed secure authentication flows, custom checkout integrations, and automated email/CRM lead pipelines.</li>
+                <li>Established clean Git workflows, automated audits, and structured JSON-LD SEO across every client launch.</li>
+              </ul>
+              <div class="exp-milestone-footer">
+                <div class="project-pills" style="margin: 0;">
+                  <span class="project-pill">JavaScript</span>
+                  <span class="project-pill">React</span>
+                  <span class="project-pill">Node.js</span>
+                  <span class="project-pill">Express</span>
+                  <span class="project-pill">SQL / MongoDB</span>
+                  <span class="project-pill">CSS3</span>
+                </div>
+                <span class="exp-outcome-tag">100% ON-TIME DELIVERY</span>
+              </div>
+            </article>
           </div>
 
           <div class="experience-cta-wrap">
-            <a href="#contact" class="btn-start-project" style="background: #0A0B0E; color: #FFFFFF;">
-              <span>LET'S WORK TOGETHER</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
+            <div class="exp-cta-note">
+              <span class="status-dot"></span>
+              <span>Currently accepting select Q1–Q2 product builds &amp; senior architecture retainers.</span>
+            </div>
+            <a href="#contact" class="btn-start-project">
+              <span class="btn-magnetic-inner">
+                <span>LET'S WORK TOGETHER</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
             </a>
           </div>
 
@@ -801,66 +855,162 @@
     </section>
 
     <!-- ======================================================================
-         AWARDS & ARCHITECTURAL BENCHMARKS (Dark Table Layout)
+         BENCHMARKS: INTERACTIVE ENGINEERING TELEMETRY & LIGHTHOUSE LAB
          ====================================================================== -->
     <section class="benchmarks-section" id="benchmarks">
       <div class="container">
         <div class="benchmarks-header-row">
           <div>
-            <span class="studio-tag" style="margin-bottom: 0.5rem;">VERIFIED BENCHMARKS</span>
-            <h2 class="benchmarks-title">ENGINEERING STANDARDS</h2>
+            <span class="studio-tag" style="margin-bottom: 0.5rem;">// 04 VERIFIED TELEMETRY</span>
+            <h2 class="benchmarks-title">ENGINEERING BENCHMARKS</h2>
+            <p class="benchmarks-subtitle">Measured performance, Core Web Vitals, and architectural discipline verified across every production launch.</p>
           </div>
-          <a href="#contact" class="btn-start-project" style="padding: 0.65rem 1.6rem; font-size: 0.8rem;">
-            <span>VIEW CODE STANDARDS →</span>
+          <a href="#contact" class="btn-start-project" style="padding: 0.72rem 1.7rem; font-size: 0.82rem;">
+            <span class="btn-magnetic-inner"><span>REQUEST SPEED AUDIT →</span></span>
           </a>
         </div>
 
-        <!-- Responsive Table Container -->
-        <div class="benchmarks-table-wrap">
-          <table class="benchmarks-table">
-            <thead>
-              <tr>
-                <th>BENCHMARK STANDARD</th>
-                <th>ENGINEERING DOMAIN</th>
-                <th style="text-align: right;">YEAR</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>100% Custom Code Architecture</strong></td>
-                <td class="cell-org">Zero Bloat • Modular Systems</td>
-                <td class="cell-date">2026</td>
-              </tr>
-              <tr>
-                <td><strong>99% Google Lighthouse Performance</strong></td>
-                <td class="cell-org">Sub-second Load Speeds</td>
-                <td class="cell-date">2026</td>
-              </tr>
-              <tr>
-                <td><strong>Type-Safe End-to-End Delivery</strong></td>
-                <td class="cell-org">TypeScript & Clean API Design</td>
-                <td class="cell-date">2025</td>
-              </tr>
-            </tbody>
-          </table>
+        <!-- 4 Animated SVG Radial Lighthouse Gauges -->
+        <div class="lighthouse-gauges-grid">
+          <div class="lh-gauge-card" data-score="99">
+            <div class="lh-ring-wrap">
+              <svg class="lh-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="lh-ring-track" cx="50" cy="50" r="44"></circle>
+                <circle class="lh-ring-progress is-amber" cx="50" cy="50" r="44"></circle>
+              </svg>
+              <span class="lh-score-val">99</span>
+            </div>
+            <span class="lh-label">PERFORMANCE</span>
+            <span class="lh-sub">LCP &lt; 0.9s • Zero Jank</span>
+          </div>
+
+          <div class="lh-gauge-card" data-score="100">
+            <div class="lh-ring-wrap">
+              <svg class="lh-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="lh-ring-track" cx="50" cy="50" r="44"></circle>
+                <circle class="lh-ring-progress" cx="50" cy="50" r="44"></circle>
+              </svg>
+              <span class="lh-score-val">100</span>
+            </div>
+            <span class="lh-label">ACCESSIBILITY</span>
+            <span class="lh-sub">WCAG AA • Keyboard Ready</span>
+          </div>
+
+          <div class="lh-gauge-card" data-score="100">
+            <div class="lh-ring-wrap">
+              <svg class="lh-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="lh-ring-track" cx="50" cy="50" r="44"></circle>
+                <circle class="lh-ring-progress" cx="50" cy="50" r="44"></circle>
+              </svg>
+              <span class="lh-score-val">100</span>
+            </div>
+            <span class="lh-label">BEST PRACTICES</span>
+            <span class="lh-sub">Strict CSP • HTTPS Edge</span>
+          </div>
+
+          <div class="lh-gauge-card" data-score="100">
+            <div class="lh-ring-wrap">
+              <svg class="lh-svg" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="lh-ring-track" cx="50" cy="50" r="44"></circle>
+                <circle class="lh-ring-progress" cx="50" cy="50" r="44"></circle>
+              </svg>
+              <span class="lh-score-val">100</span>
+            </div>
+            <span class="lh-label">TECHNICAL SEO</span>
+            <span class="lh-sub">Semantic HTML5 • JSON-LD</span>
+          </div>
         </div>
 
-        <!-- Metrics Grid -->
+        <!-- 2-Column Telemetry Deck: Interactive Chart.js Suite + SLA Audit Matrix -->
+        <div class="benchmarks-lab-grid">
+          <div class="benchmark-chart-card">
+            <div class="chart-card-head">
+              <div>
+                <span class="tag-dim">// INTERACTIVE TELEMETRY COMPARISON</span>
+                <h3 class="chart-card-title">Custom Architecture vs. Typical Templates</h3>
+              </div>
+              <div class="chart-tabs" role="tablist" aria-label="Benchmark dataset switcher">
+                <button type="button" class="chart-tab-btn active" data-chart-tab="cwv">WEB VITALS</button>
+                <button type="button" class="chart-tab-btn" data-chart-tab="backend">BACKEND &amp; API</button>
+                <button type="button" class="chart-tab-btn" data-chart-tab="code">CODE QUALITY</button>
+              </div>
+            </div>
+
+            <div class="chart-canvas-wrap">
+              <canvas id="benchmark-chart" aria-label="Engineering benchmark comparison chart"></canvas>
+            </div>
+
+            <p id="benchmark-chart-note" class="chart-card-note">
+              // Verified across production Next.js &amp; semantic HTML builds vs. median template agency sites (higher is better, 0–100 scale).
+            </p>
+          </div>
+
+          <div class="benchmark-audit-card">
+            <div class="audit-card-head">
+              <span class="tag-dim">// PRODUCTION SLA AUDIT MATRIX</span>
+              <h3 class="chart-card-title">Non-Negotiable Code Standards</h3>
+            </div>
+
+            <div class="audit-list">
+              <div class="audit-row">
+                <div class="audit-info">
+                  <strong>100% Custom Modular Architecture</strong>
+                  <span>Zero WordPress bloat, zero bloated page-builders</span>
+                </div>
+                <span class="audit-pass-badge">PASS ✓</span>
+              </div>
+
+              <div class="audit-row">
+                <div class="audit-info">
+                  <strong>Sub-Second Edge Delivery (LCP &lt; 0.9s)</strong>
+                  <span>Preloaded hero assets, AVIF/WebP &amp; CDN edge caching</span>
+                </div>
+                <span class="audit-pass-badge">0.84s</span>
+              </div>
+
+              <div class="audit-row">
+                <div class="audit-info">
+                  <strong>End-to-End Type Safety</strong>
+                  <span>Strict TypeScript, validated API schemas &amp; clean SQL</span>
+                </div>
+                <span class="audit-pass-badge">TS STRICT</span>
+              </div>
+
+              <div class="audit-row">
+                <div class="audit-info">
+                  <strong>60/120FPS GPU-Composited Motion</strong>
+                  <span>Transform/opacity-only animations + reduced-motion</span>
+                </div>
+                <span class="audit-pass-badge">60 FPS</span>
+              </div>
+
+              <div class="audit-row">
+                <div class="audit-info">
+                  <strong>Zero Cumulative Layout Shift</strong>
+                  <span>Locked aspect ratios &amp; pre-measured typography</span>
+                </div>
+                <span class="audit-pass-badge">0.000 CLS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Roll-Up Metrics Ribbon -->
         <div class="metrics-grid">
           <div class="metric-box">
-            <span class="metric-number highlight">100%</span>
+            <span class="metric-number highlight" data-count-to="100" data-suffix="%">100%</span>
             <span class="metric-label">CUSTOM ARCHITECTURE</span>
           </div>
           <div class="metric-box">
-            <span class="metric-number">90+</span>
+            <span class="metric-number" data-count-to="99" data-suffix="+">99+</span>
             <span class="metric-label">LIGHTHOUSE PERFORMANCE</span>
           </div>
           <div class="metric-box">
-            <span class="metric-number highlight">3.7X</span>
+            <span class="metric-number highlight" data-count-to="3.7" data-decimals="1" data-suffix="X">3.7X</span>
             <span class="metric-label">DELIVERY VELOCITY</span>
           </div>
           <div class="metric-box">
-            <span class="metric-number">10+</span>
+            <span class="metric-number" data-count-to="12" data-suffix="+">12+</span>
             <span class="metric-label">PRODUCTION PLATFORMS</span>
           </div>
         </div>
@@ -868,106 +1018,263 @@
     </section>
 
     <!-- ======================================================================
-         WHAT I OFFER (Split Cards Section)
+         WHAT I OFFER (4-Pillar Sticky Visual Deck & Delivery Sprint Pipeline)
          ====================================================================== -->
     <section class="services-showcase-section" id="services">
       <div class="container">
-        <div class="services-header-wrap">
-          <span class="studio-tag" style="margin-bottom: 0.5rem;">DEVELOPMENT SERVICES</span>
-          <h2 class="services-main-title">WHAT I OFFER</h2>
-          <p class="services-sub-intro">
-            Comprehensive full-stack engineering and bespoke web development packages designed to scale your operations, convert clients, and dominate search rankings.
-          </p>
+        <div class="services-top-bar">
+          <div class="services-header-wrap">
+            <span class="studio-tag" style="margin-bottom: 0.5rem;">// 05 DEVELOPMENT SERVICES</span>
+            <h2 class="services-main-title">WHAT I BUILD FOR CLIENTS</h2>
+            <p class="services-sub-intro">
+              Production-grade full-stack systems, bespoke client platforms, and kinetic web experiences engineered to convert leads, scale cleanly, and dominate search speed.
+            </p>
+          </div>
+
+          <div class="services-scroll-hud" aria-hidden="true">
+            <div class="hud-counter-line">
+              <span class="hud-label">CAPABILITY</span>
+              <span class="hud-fraction"><span id="active-service-num">01</span> <span class="hud-total">/ 04</span></span>
+            </div>
+            <div class="hud-progress-track">
+              <div id="services-progress-fill" class="hud-progress-fill"></div>
+            </div>
+          </div>
         </div>
 
-        <div class="services-split-cards">
-          <!-- Card 1: Full-Stack Web Applications -->
-          <div class="service-split-card">
-            <div class="service-left-head">
-              <div class="service-index-pill">// SERVICE 01</div>
-              <h3>FULL-STACK WEB APPLICATIONS</h3>
-              <span class="service-sla-tag">★ ENTERPRISE ARCHITECTURE</span>
-            </div>
-            <div class="service-desc-right">
-              <p>
-                Engineering custom dashboards, scalable SaaS platforms, and dynamic web applications built with React 19, Next.js 15, Node.js, and high-performance database architectures.
-              </p>
-              <div class="service-features-grid">
-                <span>Custom Next.js & React 19 Architecture</span>
-                <span>Real-Time Database & REST/GraphQL APIs</span>
-                <span>Stripe & Multi-Currency Payment Engines</span>
-                <span>Sub-Second Page Transitions & 90+ Lighthouse</span>
+        <div class="services-deck">
+          <!-- Service 01: Full-Stack Web Applications & SaaS -->
+          <article class="service-deck-card" data-service-index="01">
+            <div class="service-card-copy">
+              <div class="service-card-top">
+                <span class="service-index-pill">// SERVICE 01</span>
+                <span class="service-sla-tag">★ ENTERPRISE ARCHITECTURE</span>
               </div>
+              <h3>Full-Stack Web Applications &amp; SaaS</h3>
+              <p class="service-card-desc">
+                End-to-end engineering for custom SaaS products, multi-tenant client portals, and operational dashboards built with React 19, Next.js 15, TypeScript, and hardened PostgreSQL databases.
+              </p>
+
+              <div class="service-features-grid">
+                <span>Multi-Tenant Auth &amp; RBAC Security</span>
+                <span>Type-Safe REST / GraphQL &amp; Webhooks</span>
+                <span>Stripe Subscriptions, Billing &amp; Analytics</span>
+                <span>CI/CD Pipelines &amp; Edge Deployment</span>
+              </div>
+
+              <div class="service-meta-row">
+                <span><strong>TIMELINE:</strong> 3–6 Weeks</span>
+                <span><strong>BEST FOR:</strong> Startups &amp; SaaS Founders</span>
+              </div>
+
               <div class="service-pills">
                 <span class="service-pill">Next.js 15</span>
                 <span class="service-pill">TypeScript</span>
-                <span class="service-pill">REST APIs</span>
-                <span class="service-pill">State Architecture</span>
+                <span class="service-pill">React 19</span>
                 <span class="service-pill">PostgreSQL</span>
+                <span class="service-pill">Stripe API</span>
               </div>
-              <div class="service-action-row">
-                <a href="#contact" class="btn-service-inquire">INQUIRE ABOUT WEB APPS →</a>
-              </div>
-            </div>
-          </div>
 
-          <!-- Card 2: High-Converting Websites & Brand Platforms -->
-          <div class="service-split-card">
-            <div class="service-left-head">
-              <div class="service-index-pill">// SERVICE 02</div>
-              <h3>HIGH-CONVERTING WEBSITES & BRAND PLATFORMS</h3>
-              <span class="service-sla-tag">★ CONVERSION & REVENUE FOCUS</span>
-            </div>
-            <div class="service-desc-right">
-              <p>
-                Crafting bespoke marketing websites, luxury brand showcases, and real estate portals engineered for maximum lead capture, brand prestige, and Google search dominance.
-              </p>
-              <div class="service-features-grid">
-                <span>Client Lead Capture & Automated Booking Engines</span>
-                <span>Interactive 3D Tours & Comparison Sliders</span>
-                <span>Guaranteed 95+ Core Web Vitals Performance</span>
-                <span>Full Cross-Device Fluid Typography</span>
+              <div class="service-action-row">
+                <a href="#contact" class="btn-service-inquire" data-select-scope="Full Stack Software / SaaS Development">REQUEST SAAS ARCHITECTURE →</a>
               </div>
+            </div>
+
+            <div class="service-visual-frame">
+              <div class="visual-chrome-bar">
+                <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="chrome-route">saas-workspace.app // production</span>
+              </div>
+              <div class="visual-media-wrap">
+                <img src="assets/images/web-saas-platform.jpg" alt="Enterprise SaaS platform interface engineered with Next.js and PostgreSQL" loading="lazy">
+                <div class="visual-media-scrim" aria-hidden="true"></div>
+                <span class="visual-tech-badge">NEXT.JS 15 • POSTGRESQL • STRIPE</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 02: Bespoke Brand, Real Estate & Conversion Websites -->
+          <article class="service-deck-card" data-service-index="02">
+            <div class="service-card-copy">
+              <div class="service-card-top">
+                <span class="service-index-pill">// SERVICE 02</span>
+                <span class="service-sla-tag">★ CONVERSION &amp; REVENUE FOCUS</span>
+              </div>
+              <h3>Bespoke Brand, Real Estate &amp; Conversion Websites</h3>
+              <p class="service-card-desc">
+                Editorial marketing sites, luxury real estate portals, and authority corporate platforms engineered from raw code to capture high-ticket leads and score 95+ on Core Web Vitals.
+              </p>
+
+              <div class="service-features-grid">
+                <span>Bespoke Editorial UI/UX — Zero Templates</span>
+                <span>Lead Capture, Filters &amp; Automated Booking</span>
+                <span>Headless CMS &amp; Structured JSON-LD SEO</span>
+                <span>Guaranteed 95+ Core Web Vitals Speed</span>
+              </div>
+
+              <div class="service-meta-row">
+                <span><strong>TIMELINE:</strong> 2–4 Weeks</span>
+                <span><strong>BEST FOR:</strong> Luxury Brands, Realty &amp; Agencies</span>
+              </div>
+
               <div class="service-pills">
                 <span class="service-pill">Core Web Vitals</span>
-                <span class="service-pill">SEO Best Practices</span>
-                <span class="service-pill">Speed 90+</span>
-                <span class="service-pill">Conversion Focus</span>
+                <span class="service-pill">JSON-LD SEO</span>
+                <span class="service-pill">Headless CMS</span>
+                <span class="service-pill">Lead Funnels</span>
                 <span class="service-pill">Next.js 15</span>
               </div>
+
               <div class="service-action-row">
-                <a href="#contact" class="btn-service-inquire">INQUIRE ABOUT WEBSITES →</a>
+                <a href="#contact" class="btn-service-inquire" data-select-scope="Bespoke Luxury / Brand Web Platform">COMMISSION BRAND WEBSITE →</a>
               </div>
             </div>
+
+            <div class="service-visual-frame">
+              <div class="visual-chrome-bar">
+                <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="chrome-route">elysian-estates.com // flagship</span>
+              </div>
+              <div class="visual-media-wrap">
+                <img src="assets/images/web-real-estate.jpg" alt="Luxury architectural real estate showcase portal" loading="lazy">
+                <div class="visual-media-scrim" aria-hidden="true"></div>
+                <span class="visual-tech-badge">CONVERSION-FIRST • 95+ LIGHTHOUSE</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 03: Interactive Motion, GSAP & Creative Frontend -->
+          <article class="service-deck-card" data-service-index="03">
+            <div class="service-card-copy">
+              <div class="service-card-top">
+                <span class="service-index-pill">// SERVICE 03</span>
+                <span class="service-sla-tag">★ AWWWARDS MOTION CRAFT</span>
+              </div>
+              <h3>Interactive Motion, GSAP &amp; Creative Frontend</h3>
+              <p class="service-card-desc">
+                Tactile, scroll-choreographed digital flagships combining GSAP ScrollTrigger timelines, SplitType kinetic typography, Lenis smooth inertia, and subtle interactive shaders at locked 60fps.
+              </p>
+
+              <div class="service-features-grid">
+                <span>GSAP ScrollTrigger &amp; SplitType Choreography</span>
+                <span>Lenis Smooth Inertia &amp; Magnetic Physics</span>
+                <span>Interactive Canvas / WebGL Micro-Experiences</span>
+                <span>Full Touch &amp; Reduced-Motion Fallbacks</span>
+              </div>
+
+              <div class="service-meta-row">
+                <span><strong>TIMELINE:</strong> 1–3 Weeks</span>
+                <span><strong>BEST FOR:</strong> Studios &amp; Flagship Launches</span>
+              </div>
+
+              <div class="service-pills">
+                <span class="service-pill">GSAP 3</span>
+                <span class="service-pill">ScrollTrigger</span>
+                <span class="service-pill">Lenis</span>
+                <span class="service-pill">SplitType</span>
+                <span class="service-pill">WebGL / Canvas</span>
+              </div>
+
+              <div class="service-action-row">
+                <a href="#contact" class="btn-service-inquire" data-select-scope="Bespoke Brand / Corporate Web Platform">ELEVATE FRONTEND MOTION →</a>
+              </div>
+            </div>
+
+            <div class="service-visual-frame">
+              <div class="visual-chrome-bar">
+                <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="chrome-route">verve-studio.motion // 60fps</span>
+              </div>
+              <div class="visual-media-wrap">
+                <img src="assets/images/web-creative-agency.jpg" alt="Interactive creative studio showcase with kinetic scroll choreography" loading="lazy">
+                <div class="visual-media-scrim" aria-hidden="true"></div>
+                <span class="visual-tech-badge">60FPS MOTION • GSAP + LENIS</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 04: Backend Systems, Cloud APIs & Speed Audits -->
+          <article class="service-deck-card" data-service-index="04">
+            <div class="service-card-copy">
+              <div class="service-card-top">
+                <span class="service-index-pill">// SERVICE 04</span>
+                <span class="service-sla-tag">★ PERFORMANCE &amp; SCALE</span>
+              </div>
+              <h3>Backend Systems, Cloud APIs &amp; Speed Audits</h3>
+              <p class="service-card-desc">
+                Mission-critical API engineering, WebSocket real-time streams, database indexing, and surgical Lighthouse bottleneck rescue audits that turn sluggish apps into sub-second performers.
+              </p>
+
+              <div class="service-features-grid">
+                <span>High-Throughput Node.js, Go &amp; FastAPI Services</span>
+                <span>Redis Caching, WebSockets &amp; Async Queues</span>
+                <span>Core Web Vitals &amp; Bottleneck Rescue Audits</span>
+                <span>Docker Containerization &amp; Live Observability</span>
+              </div>
+
+              <div class="service-meta-row">
+                <span><strong>TIMELINE:</strong> 1–4 Weeks</span>
+                <span><strong>BEST FOR:</strong> Scaling Products &amp; Engineering Teams</span>
+              </div>
+
+              <div class="service-pills">
+                <span class="service-pill">Node.js</span>
+                <span class="service-pill">Go</span>
+                <span class="service-pill">FastAPI</span>
+                <span class="service-pill">Redis</span>
+                <span class="service-pill">Docker</span>
+              </div>
+
+              <div class="service-action-row">
+                <a href="#contact" class="btn-service-inquire" data-select-scope="Lighthouse Speed & Architecture Audit">BOOK SYSTEM OR SPEED AUDIT →</a>
+              </div>
+            </div>
+
+            <div class="service-visual-frame">
+              <div class="visual-chrome-bar">
+                <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="chrome-route">api-telemetry.cloud // p95 &lt; 45ms</span>
+              </div>
+              <div class="visual-media-wrap">
+                <img src="assets/images/project-3-fintech.jpg" alt="Real-time financial and API telemetry terminal architecture" loading="lazy">
+                <div class="visual-media-scrim" aria-hidden="true"></div>
+                <span class="visual-tech-badge">SUB-50MS APIS • CLOUD SYSTEMS</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4-Step Delivery Sprint Pipeline -->
+        <div class="service-process-wrap">
+          <div class="process-header-row">
+            <span class="studio-tag">// EXECUTION PROTOCOL — FROM BRIEF TO PRODUCTION</span>
+            <span class="process-header-note">Transparent sprints, weekly live previews, zero guesswork.</span>
           </div>
 
-          <!-- Card 3: Interactive UI/UX & Motion -->
-          <div class="service-split-card">
-            <div class="service-left-head">
-              <div class="service-index-pill">// SERVICE 03</div>
-              <h3>INTERACTIVE UI/UX & DIGITAL MOTION</h3>
-              <span class="service-sla-tag">★ 60FPS FLUID PHYSICS</span>
+          <div class="process-beam-track" aria-hidden="true">
+            <div id="process-beam-fill" class="process-beam-fill"></div>
+          </div>
+
+          <div class="service-process-grid">
+            <div class="process-step-card">
+              <span class="process-step-num">01</span>
+              <h4>Discovery &amp; System Spec</h4>
+              <p>Scope business goals, conversion paths, data models, and technical architecture with zero ambiguity.</p>
             </div>
-            <div class="service-desc-right">
-              <p>
-                Translating bold creative visions into fluid, tactile digital realities using custom CSS animations, GSAP scroll triggers, interactive WebGL shaders, and responsive layout systems.
-              </p>
-              <div class="service-features-grid">
-                <span>Hardware-Accelerated GSAP Timelines</span>
-                <span>Interactive Mouse-Reactive Canvas Shaders</span>
-                <span>Tactile Magnetic Hover Micro-Interactions</span>
-                <span>Accessible Reduced-Motion Modes</span>
-              </div>
-              <div class="service-pills">
-                <span class="service-pill">GSAP</span>
-                <span class="service-pill">ScrollTrigger</span>
-                <span class="service-pill">WebGL / Canvas</span>
-                <span class="service-pill">Micro-Interactions</span>
-                <span class="service-pill">Pixel Precision</span>
-              </div>
-              <div class="service-action-row">
-                <a href="#contact" class="btn-service-inquire">INQUIRE ABOUT MOTION →</a>
-              </div>
+            <div class="process-step-card">
+              <span class="process-step-num">02</span>
+              <h4>Editorial UI &amp; Prototype</h4>
+              <p>Establish typography, visual hierarchy, and interactive motion direction tailored to your brand.</p>
+            </div>
+            <div class="process-step-card">
+              <span class="process-step-num">03</span>
+              <h4>Full-Stack Engineering</h4>
+              <p>Build modular frontend components, type-safe APIs, and responsive layouts with weekly staging links.</p>
+            </div>
+            <div class="process-step-card">
+              <span class="process-step-num">04</span>
+              <h4>Audit, Lighthouse &amp; Launch</h4>
+              <p>Stress-test Core Web Vitals, SEO schema, accessibility, and deploy cleanly to edge production.</p>
             </div>
           </div>
         </div>
@@ -1224,6 +1531,65 @@
 
     </div>
   </footer>
+
+  <!-- ========================================================================
+       SLIDE-OVER ARCHITECTURE CASE STUDY DRAWER
+       ======================================================================== -->
+  <div id="project-drawer" class="project-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-top-bar">
+        <span id="drawer-cat-tag" class="drawer-cat-tag">// CASE STUDY 01</span>
+        <div class="drawer-nav-controls">
+          <button type="button" id="drawer-prev-btn" class="drawer-icon-btn" aria-label="Previous project">←</button>
+          <button type="button" id="drawer-next-btn" class="drawer-icon-btn" aria-label="Next project">→</button>
+          <button type="button" id="drawer-close-btn" class="drawer-close-btn" aria-label="Close case study">ESC ✕</button>
+        </div>
+      </div>
+
+      <div class="drawer-scroll-body">
+        <h2 id="drawer-title" class="drawer-title">Project Title</h2>
+        <p id="drawer-summary" class="drawer-summary"></p>
+
+        <div class="drawer-visual-box">
+          <div class="visual-chrome-bar">
+            <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span id="drawer-route" class="chrome-route">preview // live</span>
+          </div>
+          <img id="drawer-hero-img" src="assets/images/web-real-estate.jpg" alt="Project screenshot">
+        </div>
+
+        <div id="drawer-metrics" class="drawer-metrics-grid"></div>
+
+        <div class="drawer-narrative-grid">
+          <div class="drawer-block">
+            <span class="drawer-block-label">// THE CHALLENGE</span>
+            <p id="drawer-challenge"></p>
+          </div>
+          <div class="drawer-block">
+            <span class="drawer-block-label">// ARCHITECTURAL SOLUTION</span>
+            <p id="drawer-solution"></p>
+          </div>
+        </div>
+
+        <div class="drawer-block">
+          <span class="drawer-block-label">// KEY DELIVERABLES</span>
+          <ul id="drawer-deliverables" class="drawer-deliverables-list"></ul>
+        </div>
+
+        <div class="drawer-block">
+          <span class="drawer-block-label">// TECHNOLOGY STACK</span>
+          <div id="drawer-stack" class="project-pills"></div>
+        </div>
+
+        <div class="drawer-cta-footer">
+          <a href="#contact" id="drawer-inquire-btn" class="btn-start-project" style="width: 100%;">
+            <span class="btn-magnetic-inner"><span>BUILD SOMETHING SIMILAR →</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Scripts -->
   <script type="module" src="js/main.js"></script>

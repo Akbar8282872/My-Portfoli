@@ -17,7 +17,7 @@ body {
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -37,15 +37,21 @@ body::before {
   z-index: 0;
 }
 
-/* Interactive Ambient Canvas Spotlight */
-#ambient-canvas {
+/* GPU-Composited Cursor Glow (Zero CPU Canvas Loop) */
+.cursor-glow {
   position: fixed;
-  inset: 0;
-  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 480px;
+  height: 480px;
+  margin: -240px 0 0 -240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 85, 0, 0.085) 0%, rgba(255, 85, 0, 0.02) 45%, transparent 70%);
   pointer-events: none;
-  width: 100%;
-  height: 100%;
-  opacity: 0.85;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform;
 }
 
 .container {
