@@ -28,13 +28,13 @@ export function initNavigation() {
   const applyTheme = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
-      localStorage.setItem('akbar-theme', theme);
+      sessionStorage.setItem('akbar-theme', theme);
     } catch (e) {}
     syncThemeUI(theme);
     window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
   };
 
-  const initialTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const initialTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   syncThemeUI(initialTheme);
 
   const toggleTheme = () => {

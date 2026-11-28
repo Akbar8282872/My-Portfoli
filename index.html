@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,11 +28,11 @@
   <script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
-  <!-- Instant Saved Theme Boot (Zero Flash) -->
+  <!-- Instant Session Theme Boot (Default Dark on Open; Bright by User Choice) -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('akbar-theme');
+        var saved = sessionStorage.getItem('akbar-theme');
         if (saved === 'light' || saved === 'dark') {
           document.documentElement.setAttribute('data-theme', saved);
         }
@@ -110,8 +110,8 @@
     </div>
 
     <div class="topbar-right-group">
-      <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Switch between Bright and Dark theme" aria-pressed="true">
-        <span aria-hidden="true">☾</span><span class="theme-btn-text">DARK</span>
+      <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Switch between Dark and Bright theme" aria-pressed="false">
+        <span aria-hidden="true">☀</span><span class="theme-btn-text">BRIGHT</span>
       </button>
 
       <div class="topbar-status">
@@ -138,7 +138,7 @@
     <a href="#experience" class="mobile-nav-link">Career Experience</a>
     <a href="#benchmarks" class="mobile-nav-link">Engineering Benchmarks</a>
     <a href="#services" class="mobile-nav-link">Services &amp; Scope</a>
-    <button type="button" id="mobile-theme-toggle" class="mobile-theme-btn">☾ SWITCH TO DARK MODE</button>
+    <button type="button" id="mobile-theme-toggle" class="mobile-theme-btn">☀ SWITCH TO BRIGHT MODE</button>
     <a href="#contact" class="mobile-nav-link cta-link">Initiate Project Inquiry →</a>
   </div>
 
