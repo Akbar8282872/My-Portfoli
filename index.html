@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,12 +28,25 @@
   <script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 
+  <!-- Instant Saved Theme Boot (Zero Flash) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('akbar-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/tokens.css?v=executive9">
-  <link rel="stylesheet" href="css/reset.css?v=executive9">
-  <link rel="stylesheet" href="css/base.css?v=executive9">
-  <link rel="stylesheet" href="css/layout.css?v=executive9">
-  <link rel="stylesheet" href="css/pages.css?v=executive9">
+  <link rel="stylesheet" href="css/tokens.css?v=executive13">
+  <link rel="stylesheet" href="css/reset.css?v=executive13">
+  <link rel="stylesheet" href="css/base.css?v=executive13">
+  <link rel="stylesheet" href="css/layout.css?v=executive13">
+  <link rel="stylesheet" href="css/pages.css?v=executive13">
+  <link rel="stylesheet" href="css/theme-light.css?v=executive13">
 </head>
 <body class="is-preloading">
 
@@ -97,6 +110,10 @@
     </div>
 
     <div class="topbar-right-group">
+      <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Switch between Bright and Dark theme" aria-pressed="true">
+        <span aria-hidden="true">☾</span><span class="theme-btn-text">DARK</span>
+      </button>
+
       <div class="topbar-status">
         <span class="status-dot"></span>
         <span style="color: #FFFFFF; font-weight: 700;">PAKISTAN</span>
@@ -116,11 +133,12 @@
 
   <!-- Mobile Slide Drawer -->
   <div class="mobile-drawer" aria-label="Mobile Navigation Drawer">
-    <a href="#about" class="mobile-nav-link">About & Philosophy</a>
+    <a href="#about" class="mobile-nav-link">About &amp; Philosophy</a>
     <a href="#projects" class="mobile-nav-link">Selected Projects (12)</a>
     <a href="#experience" class="mobile-nav-link">Career Experience</a>
     <a href="#benchmarks" class="mobile-nav-link">Engineering Benchmarks</a>
-    <a href="#services" class="mobile-nav-link">Services & Scope</a>
+    <a href="#services" class="mobile-nav-link">Services &amp; Scope</a>
+    <button type="button" id="mobile-theme-toggle" class="mobile-theme-btn">☾ SWITCH TO DARK MODE</button>
     <a href="#contact" class="mobile-nav-link cta-link">Initiate Project Inquiry →</a>
   </div>
 
@@ -1535,9 +1553,9 @@
   <!-- ========================================================================
        SLIDE-OVER ARCHITECTURE CASE STUDY DRAWER
        ======================================================================== -->
-  <div id="project-drawer" class="project-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div id="project-drawer" class="project-drawer" data-lenis-prevent aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <div id="drawer-backdrop" class="drawer-backdrop"></div>
-    <div class="drawer-panel">
+    <div class="drawer-panel" data-lenis-prevent>
       <div class="drawer-top-bar">
         <span id="drawer-cat-tag" class="drawer-cat-tag">// CASE STUDY 01</span>
         <div class="drawer-nav-controls">
@@ -1547,7 +1565,7 @@
         </div>
       </div>
 
-      <div class="drawer-scroll-body">
+      <div class="drawer-scroll-body" data-lenis-prevent>
         <h2 id="drawer-title" class="drawer-title">Project Title</h2>
         <p id="drawer-summary" class="drawer-summary"></p>
 

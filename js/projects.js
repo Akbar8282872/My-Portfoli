@@ -590,11 +590,17 @@ export function initProjects() {
     }
   };
 
+  const drawerScrollBody = drawer?.querySelector('.drawer-scroll-body');
+
   const openDrawer = (projectId) => {
     if (!drawer) return;
     const idx = filteredList.findIndex((p) => p.id === projectId);
     activeDrawerIndex = idx >= 0 ? idx : 0;
     populateDrawer(filteredList[activeDrawerIndex]);
+
+    if (drawerScrollBody) {
+      drawerScrollBody.scrollTop = 0;
+    }
 
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false');
@@ -607,6 +613,7 @@ export function initProjects() {
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('drawer-open');
+    document.documentElement.classList.remove('lenis-stopped');
     if (window.__lenis) window.__lenis.start();
   };
 
@@ -623,12 +630,14 @@ export function initProjects() {
     if (!filteredList.length) return;
     activeDrawerIndex = (activeDrawerIndex - 1 + filteredList.length) % filteredList.length;
     populateDrawer(filteredList[activeDrawerIndex]);
+    if (drawerScrollBody) drawerScrollBody.scrollTop = 0;
   });
 
   drawerNextBtn?.addEventListener('click', () => {
     if (!filteredList.length) return;
     activeDrawerIndex = (activeDrawerIndex + 1) % filteredList.length;
     populateDrawer(filteredList[activeDrawerIndex]);
+    if (drawerScrollBody) drawerScrollBody.scrollTop = 0;
   });
 
   drawerInquireBtn?.addEventListener('click', (e) => {

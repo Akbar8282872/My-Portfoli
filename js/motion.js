@@ -31,23 +31,55 @@ export function initMotion() {
 
   const clearPreloaderImmediate = () => {
     document.body.classList.remove('is-preloading');
+    document.documentElement.classList.remove('lenis-stopped');
     if (preloader) {
       preloader.style.display = 'none';
       preloader.setAttribute('aria-hidden', 'true');
     }
   };
 
-  // 0. Crisp, Responsive Lenis Smooth Scroll (lerp: 0.1 for zero sluggishness)
-  if (window.Lenis && !prefersReducedMotion) {
+  // 0. Desktop-Only Crisp Lenis Smooth Scroll (Native scroll on mobile/touch/DevTools mobile emulation!)
+  const desktopSmoothQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 961px)');
+  let rafId = null;
+  const lenisTickerCb = (time) => {
+    if (lenisInstance) lenisInstance.raf(time * 1000);
+  };
+
+  const unmountLenis = () => {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    if (window.gsap) {
+      window.gsap.ticker.remove(lenisTickerCb);
+    }
+    if (lenisInstance) {
+      lenisInstance.destroy();
+      lenisInstance = null;
+    }
+    window.__lenis = null;
+    document.documentElement.classList.remove('lenis', 'lenis-smooth', 'lenis-stopped');
+    document.body.classList.remove('lenis', 'lenis-smooth', 'lenis-stopped');
+  };
+
+  const mountLenis = () => {
+    if (lenisInstance || !window.Lenis || prefersReducedMotion || !desktopSmoothQuery.matches) return;
+
     lenisInstance = new window.Lenis({
       lerp: 0.1,
       smoothWheel: true,
       wheelMultiplier: 1.0,
       syncTouch: false,
+      prevent: (node) =>
+        Boolean(
+          node &&
+            node.closest &&
+            node.closest('#project-drawer, .mobile-drawer, [data-lenis-prevent]')
+        ),
     });
     window.__lenis = lenisInstance;
 
-    if (preloader && window.gsap) {
+    if (document.body.classList.contains('is-preloading') || document.body.classList.contains('drawer-open')) {
       lenisInstance.stop();
     }
 
@@ -55,17 +87,33 @@ export function initMotion() {
       if (window.ScrollTrigger) {
         lenisInstance.on('scroll', window.ScrollTrigger.update);
       }
-      window.gsap.ticker.add((time) => {
-        lenisInstance.raf(time * 1000);
-      });
+      window.gsap.ticker.add(lenisTickerCb);
       window.gsap.ticker.lagSmoothing(0);
     } else {
       const raf = (time) => {
+        if (!lenisInstance) return;
         lenisInstance.raf(time);
-        requestAnimationFrame(raf);
+        rafId = requestAnimationFrame(raf);
       };
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
+  };
+
+  mountLenis();
+  const handleViewportModeChange = (e) => {
+    if (e.matches) {
+      mountLenis();
+    } else {
+      unmountLenis();
+    }
+    if (window.ScrollTrigger) {
+      window.ScrollTrigger.refresh();
+    }
+  };
+  if (desktopSmoothQuery.addEventListener) {
+    desktopSmoothQuery.addEventListener('change', handleViewportModeChange);
+  } else if (desktopSmoothQuery.addListener) {
+    desktopSmoothQuery.addListener(handleViewportModeChange);
   }
 
   // 1. GPU-Only Cursor Glow (Zero CPU Canvas Loop — Sleeps When Idle)
@@ -290,6 +338,7 @@ export function initMotion() {
               ease: 'expo.inOut',
               onStart: () => {
                 document.body.classList.remove('is-preloading');
+                document.documentElement.classList.remove('lenis-stopped');
                 if (lenisInstance) lenisInstance.start();
               },
             },
@@ -310,6 +359,7 @@ export function initMotion() {
           );
       } else {
         document.body.classList.remove('is-preloading');
+        document.documentElement.classList.remove('lenis-stopped');
         if (lenisInstance) lenisInstance.start();
       }
 
@@ -613,23 +663,28 @@ export function initMotion() {
             onEnterBack: () => { activeServiceNum.textContent = idx; },
           });
         }
+      });
 
-        // Universal Sticky Depth-Stack Scaling (Desktop, Tablet & Mobile — Pure GPU scale + opacity!)
-        const nextCard = deckCards[i + 1];
-        if (nextCard) {
-          gsap.to(card, {
-            scale: 0.955,
-            opacity: 0.82,
-            ease: 'none',
-            force3D: true,
-            scrollTrigger: {
-              trigger: nextCard,
-              start: 'top 85%',
-              end: 'top 22%',
-              scrub: 0.5,
-            },
-          });
-        }
+      // Desktop-only Sticky Depth-Stack Scaling (prevents overlapping tall stacked cards on mobile phones)
+      const mmDeck = gsap.matchMedia();
+      mmDeck.add('(min-width: 961px) and (prefers-reduced-motion: no-preference)', () => {
+        deckCards.forEach((card, i) => {
+          const nextCard = deckCards[i + 1];
+          if (nextCard) {
+            gsap.to(card, {
+              scale: 0.955,
+              opacity: 0.82,
+              ease: 'none',
+              force3D: true,
+              scrollTrigger: {
+                trigger: nextCard,
+                start: 'top 85%',
+                end: 'top 22%',
+                scrub: 0.5,
+              },
+            });
+          }
+        });
       });
 
       const processBeamFill = document.getElementById('process-beam-fill');

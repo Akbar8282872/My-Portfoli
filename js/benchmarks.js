@@ -90,6 +90,22 @@ export function initBenchmarks() {
     let activeKey = 'cwv';
     let lastIsMobile = window.innerWidth < 640;
 
+    const getPalette = () => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      return {
+        legendColor: isLight ? '#334155' : '#CBD5E1',
+        tickColor: isLight ? '#475569' : '#94A3B8',
+        axisTickColor: isLight ? '#64748B' : '#64748B',
+        gridColor: isLight ? 'rgba(11, 14, 20, 0.07)' : 'rgba(255, 255, 255, 0.06)',
+        borderColor: isLight ? 'rgba(11, 14, 20, 0.12)' : 'rgba(255, 255, 255, 0.08)',
+        industryBg: isLight ? 'rgba(100, 116, 139, 0.24)' : 'rgba(148, 163, 184, 0.24)',
+        industryBorder: isLight ? 'rgba(100, 116, 139, 0.4)' : 'rgba(148, 163, 184, 0.35)',
+        tooltipBg: isLight ? '#FFFFFF' : '#090B10',
+        tooltipTitle: isLight ? '#0B0E14' : '#FFFFFF',
+        tooltipBody: isLight ? '#334155' : '#CBD5E1',
+      };
+    };
+
     const createChart = (key) => {
       if (chartInstance) {
         chartInstance.destroy();
@@ -97,6 +113,7 @@ export function initBenchmarks() {
       }
 
       const isMobile = window.innerWidth < 640;
+      const pal = getPalette();
       lastIsMobile = isMobile;
       const ds = CHART_DATASETS[key] || CHART_DATASETS.cwv;
       if (chartNote) chartNote.textContent = ds.note;
@@ -122,9 +139,9 @@ export function initBenchmarks() {
             {
               label: isMobile ? 'Typical Template' : 'Typical Template / Agency Site',
               data: ds.industry,
-              backgroundColor: 'rgba(148, 163, 184, 0.24)',
-              hoverBackgroundColor: 'rgba(148, 163, 184, 0.36)',
-              borderColor: 'rgba(148, 163, 184, 0.35)',
+              backgroundColor: pal.industryBg,
+              hoverBackgroundColor: 'rgba(148, 163, 184, 0.38)',
+              borderColor: pal.industryBorder,
               borderWidth: 1,
               borderRadius: 6,
               barPercentage: isMobile ? 0.78 : 0.72,
@@ -145,7 +162,7 @@ export function initBenchmarks() {
               position: 'top',
               align: 'start',
               labels: {
-                color: '#CBD5E1',
+                color: pal.legendColor,
                 boxWidth: 9,
                 boxHeight: 9,
                 usePointStyle: true,
@@ -159,9 +176,9 @@ export function initBenchmarks() {
               },
             },
             tooltip: {
-              backgroundColor: '#090B10',
-              titleColor: '#FFFFFF',
-              bodyColor: '#CBD5E1',
+              backgroundColor: pal.tooltipBg,
+              titleColor: pal.tooltipTitle,
+              bodyColor: pal.tooltipBody,
               borderColor: 'rgba(255, 85, 0, 0.4)',
               borderWidth: 1,
               padding: 10,
@@ -181,19 +198,19 @@ export function initBenchmarks() {
                 x: {
                   min: 0,
                   max: 100,
-                  grid: { color: 'rgba(255,255,255,0.06)' },
+                  grid: { color: pal.gridColor },
                   border: { display: false },
                   ticks: {
                     stepSize: 25,
-                    color: '#64748B',
+                    color: pal.axisTickColor,
                     font: { family: "'JetBrains Mono', monospace", size: 9.5 },
                   },
                 },
                 y: {
                   grid: { display: false },
-                  border: { color: 'rgba(255,255,255,0.08)' },
+                  border: { color: pal.borderColor },
                   ticks: {
-                    color: '#CBD5E1',
+                    color: pal.legendColor,
                     font: { family: "'JetBrains Mono', monospace", size: 10, weight: '600' },
                   },
                 },
@@ -201,20 +218,20 @@ export function initBenchmarks() {
             : {
                 x: {
                   grid: { display: false },
-                  border: { color: 'rgba(255,255,255,0.08)' },
+                  border: { color: pal.borderColor },
                   ticks: {
-                    color: '#94A3B8',
+                    color: pal.tickColor,
                     font: { family: "'JetBrains Mono', monospace", size: 10 },
                   },
                 },
                 y: {
                   min: 0,
                   max: 100,
-                  grid: { color: 'rgba(255,255,255,0.06)' },
+                  grid: { color: pal.gridColor },
                   border: { display: false },
                   ticks: {
                     stepSize: 25,
-                    color: '#64748B',
+                    color: pal.axisTickColor,
                     font: { family: "'JetBrains Mono', monospace", size: 10 },
                   },
                 },
@@ -222,6 +239,13 @@ export function initBenchmarks() {
         },
       });
     };
+
+    // Re-tint Chart.js seamlessly when Light/Dark theme toggles
+    window.addEventListener('themechange', () => {
+      if (chartInstance) {
+        createChart(activeKey);
+      }
+    });
 
     // Rebuild orientation cleanly if crossing the 640px breakpoint
     let resizeTimer = null;

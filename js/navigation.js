@@ -8,6 +8,43 @@ export function initNavigation() {
   const mobileToggle = document.querySelector('.mobile-toggle');
   const mobileDrawer = document.querySelector('.mobile-drawer');
 
+  // Dual Theme Switcher (Bright Editorial <-> Obsidian Dark)
+  const themeBtn = document.getElementById('theme-toggle-btn');
+  const mobileThemeBtn = document.getElementById('mobile-theme-toggle');
+
+  const syncThemeUI = (theme) => {
+    const isLight = theme === 'light';
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+      themeBtn.innerHTML = isLight
+        ? `<span aria-hidden="true">☾</span><span class="theme-btn-text">DARK</span>`
+        : `<span aria-hidden="true">☀</span><span class="theme-btn-text">BRIGHT</span>`;
+    }
+    if (mobileThemeBtn) {
+      mobileThemeBtn.textContent = isLight ? '☾ SWITCH TO DARK MODE' : '☀ SWITCH TO BRIGHT MODE';
+    }
+  };
+
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('akbar-theme', theme);
+    } catch (e) {}
+    syncThemeUI(theme);
+    window.dispatchEvent(new CustomEvent('themechange', { detail: { theme } }));
+  };
+
+  const initialTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  syncThemeUI(initialTheme);
+
+  const toggleTheme = () => {
+    const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    applyTheme(cur === 'light' ? 'dark' : 'light');
+  };
+
+  themeBtn?.addEventListener('click', toggleTheme);
+  mobileThemeBtn?.addEventListener('click', toggleTheme);
+
   // Sticky header on scroll
   const handleScroll = () => {
     if (window.scrollY > 20) {
